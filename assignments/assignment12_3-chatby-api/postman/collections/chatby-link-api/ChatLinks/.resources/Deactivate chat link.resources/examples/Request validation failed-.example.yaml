@@ -1,0 +1,39 @@
+$kind: http-example
+name: Request validation failed.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates/:templateId/links/:linkId/deactivate"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  pathVariables:
+    - key: templateId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+    - key: linkId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "Request validation failed.",
+        "status": 400,
+        "code": "validation_failed",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 2000

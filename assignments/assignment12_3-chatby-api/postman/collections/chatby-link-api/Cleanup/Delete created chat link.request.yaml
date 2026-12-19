@@ -1,0 +1,28 @@
+$kind: http-request
+method: DELETE
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId/links/:linkId'
+headers:
+  Accept: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+- key: linkId
+  value: '{{createdLinkId}}'
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('createdTemplateId') || !pm.environment.get('createdLinkId')) {
+      console.log('Skipped: run the create request first (createdTemplateId, createdLinkId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: |-
+    pm.test('status is 200', () => pm.response.to.have.status(200));
+    if (pm.response.code >= 200 && pm.response.code < 300) {
+      if (pm.environment.get('linkId') === pm.environment.get('createdLinkId')) pm.environment.set('linkId', '');
+      pm.environment.set('createdLinkId', '');
+    }
+  language: text/javascript
+examples: ./.resources/Delete created chat link.resources/examples
+order: 1000

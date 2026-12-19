@@ -1,0 +1,22 @@
+name: image-ai
+values:
+  - key: apiKey
+    value: 'AIzaSyANriv7yszmw-sbe8YN1GAmZDE5WYDDq1k'
+    enabled: true
+    type: secret
+    description: API key sent as X-API-Key.
+  - key: plates
+    value: '{"california.jpg":"RI205","kansas.png":"038ADQ2","newyork.png":"234CPA","pennsylvania.png":"ABC","kansas copy.png":"038ADQ2","kansas copy 2.png":"038ADQ2","california-border.png":"9JRI205","pennsylvania-border.png":"ABC1234"}'
+    enabled: true
+    type: default
+    description: Plate number read from each photo. The test refreshes it on every run.
+  - key: confidences
+    value: ''
+    enabled: true
+    type: default
+    description: Confidence level of each plate reading. The test refreshes it on every run.
+  - key: lastConfidence
+    value: ''
+    enabled: true
+    type: default
+    description: Confidence level of the most recent request.

@@ -1,0 +1,28 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/api/v1/chat-sessions?Page={{page}}&PageSize={{pageSize}}'
+headers:
+  Accept: application/json
+queryParams:
+- key: Page
+  value: '{{page}}'
+- key: PageSize
+  value: '{{pageSize}}'
+- key: Skip
+  value: '0'
+  disabled: true
+- key: chatTemplateId
+  value: '{{templateId}}'
+  disabled: true
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('status is 200', () => pm.response.to.have.status(200));
+    if (pm.response.code === 200 && !pm.environment.get('sessionId')) {
+      const body = pm.response.json();
+      const first = (body.items || [])[0];
+      if (first && first.id) pm.environment.set('sessionId', first.id);
+    }
+  language: text/javascript
+examples: ./.resources/List chat sessions.resources/examples
+order: 1000

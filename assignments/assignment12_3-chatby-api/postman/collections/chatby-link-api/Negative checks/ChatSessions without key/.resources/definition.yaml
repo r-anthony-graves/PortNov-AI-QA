@@ -1,0 +1,3 @@
+$kind: collection
+description: ChatSessions operations called without an API key.
+order: 4000

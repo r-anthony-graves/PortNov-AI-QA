@@ -1,0 +1,160 @@
+Comparing local workspace against cloud (24b7049e-03ec-4805-9a89-8d337833e8c5)...
+
+Workspace: assignment12_3 (24b7049e-03ec-4805-9a89-8d337833e8c5)
+
+Collections
+  ~ ChatBy.Link API from swagger.json      update
+      ~                                        modified
+      ~ ChatTemplates / List chat templates / OK modified
+      ~ ChatTemplates / Create chat template   modified
+      ~ ChatTemplates / Get chat template      modified
+      ~ ChatTemplates / Get chat template / OK modified
+      ~ ChatTemplates / Update chat template / OK modified
+      ~ ChatLinks / Create chat link           modified
+      ~ ChatLinks / Create chat link / OK      modified
+      ~ ChatLinks / List chat links            modified
+      ~ ChatLinks / List chat links / OK       modified
+      ~ ChatLinks / Get chat link              modified
+      ~ ChatLinks / Get chat link / OK         modified
+      ~ ChatLinks / Update chat link / OK      modified
+      ~ ChatLinks / Deactivate chat link / OK  modified
+      ~ ChatLinks / Activate chat link / OK    modified
+      ~ ChatLinks / Regenerate chat link / OK  modified
+      ~ ChatSessions / Get chat session / OK   modified
+      ~ ChatSessions / List session messages / OK modified
+      ~ ChatSessions / Get session structured data / OK modified
+      ~ Cleanup / Delete created chat link     modified
+      ~ Cleanup / Delete created chat link / OK modified
+      ~ Cleanup / Delete created chat template modified
+      ~ Cleanup / Delete created chat template / OK modified
+      + ChatTemplates / Get chat template / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatTemplates / Get chat template / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatTemplates / Get chat template / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatTemplates / Update chat template / Request validation failed. added
+      + ChatTemplates / Update chat template / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatTemplates / Update chat template / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatTemplates / Update chat template / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatTemplates / Create chat template without required fields added
+      + ChatTemplates / Update chat template without required fields added
+      + ChatLinks / Create chat link / Request validation failed. added
+      + ChatLinks / Create chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Create chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Create chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / List chat links / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / List chat links / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / List chat links / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Get chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Get chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Get chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Update chat link / Request validation failed. added
+      + ChatLinks / Update chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Update chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Update chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Deactivate chat link / Request validation failed. added
+      + ChatLinks / Deactivate chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Deactivate chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Deactivate chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Activate chat link / Request validation failed. added
+      + ChatLinks / Activate chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Activate chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Activate chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Regenerate chat link / Request validation failed. added
+      + ChatLinks / Regenerate chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatLinks / Regenerate chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatLinks / Regenerate chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatLinks / Create chat link without required fields added
+      + ChatLinks / Update chat link without required fields added
+      + ChatSessions / Get chat session / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatSessions / Get chat session / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatSessions / Get chat session / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatSessions / List session messages / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatSessions / List session messages / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatSessions / List session messages / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + ChatSessions / Get session structured data / API key is missing, malformed, revoked, or its account is unavailable. added
+      + ChatSessions / Get session structured data / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + ChatSessions / Get session structured data / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + Negative checks / ChatTemplates without key added
+      + Negative checks / ChatTemplates without key / Create chat template without key added
+      + Negative checks / ChatTemplates without key / Get chat template without key added
+      + Negative checks / ChatTemplates without key / Update chat template without key added
+      + Negative checks / ChatTemplates without key / Delete chat template without key added
+      + Negative checks / ChatLinks without key added
+      + Negative checks / ChatLinks without key / List chat links without key added
+      + Negative checks / ChatLinks without key / Create chat link without key added
+      + Negative checks / ChatLinks without key / Get chat link without key added
+      + Negative checks / ChatLinks without key / Update chat link without key added
+      + Negative checks / ChatLinks without key / Delete chat link without key added
+      + Negative checks / ChatLinks without key / Activate chat link without key added
+      + Negative checks / ChatLinks without key / Deactivate chat link without key added
+      + Negative checks / ChatLinks without key / Regenerate chat link without key added
+      + Negative checks / ChatSessions without key added
+      + Negative checks / ChatSessions without key / List chat sessions without key added
+      + Negative checks / ChatSessions without key / Get chat session without key added
+      + Negative checks / ChatSessions without key / List session messages without key added
+      + Negative checks / ChatSessions without key / Get session structured data without key added
+      + Cleanup / Delete created chat link / API key is missing, malformed, revoked, or its account is unavailable. added
+      + Cleanup / Delete created chat link / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + Cleanup / Delete created chat link / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      + Cleanup / Delete created chat template / API key is missing, malformed, revoked, or its account is unavailable. added
+      + Cleanup / Delete created chat template / The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value. added
+      + Cleanup / Delete created chat template / Authentication, rate-limit storage, or configuration is unavailable; the request fails closed. added
+      - ChatTemplates / Get chat template / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatTemplates / Get chat template / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatTemplates / Get chat template / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatTemplates / Update chat template / Request validation failed- removed
+      - ChatTemplates / Update chat template / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatTemplates / Update chat template / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatTemplates / Update chat template / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Create chat link / Request validation failed- removed
+      - ChatLinks / Create chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Create chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Create chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / List chat links / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / List chat links / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / List chat links / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Get chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Get chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Get chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Update chat link / Request validation failed- removed
+      - ChatLinks / Update chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Update chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Update chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Deactivate chat link / Request validation failed- removed
+      - ChatLinks / Deactivate chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Deactivate chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Deactivate chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Activate chat link / Request validation failed- removed
+      - ChatLinks / Activate chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Activate chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Activate chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatLinks / Regenerate chat link / Request validation failed- removed
+      - ChatLinks / Regenerate chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatLinks / Regenerate chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatLinks / Regenerate chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatSessions / Get chat session / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatSessions / Get chat session / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatSessions / Get chat session / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatSessions / List session messages / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatSessions / List session messages / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatSessions / List session messages / Authentication, rate-limit storage, or configuration is unavaila removed
+      - ChatSessions / Get session structured data / API key is missing, malformed, revoked, or its account is unavai removed
+      - ChatSessions / Get session structured data / The account fixed UTC-minute request window is exhausted. Retry removed
+      - ChatSessions / Get session structured data / Authentication, rate-limit storage, or configuration is unavaila removed
+      - Cleanup / Delete created chat link / API key is missing, malformed, revoked, or its account is unavai removed
+      - Cleanup / Delete created chat link / The account fixed UTC-minute request window is exhausted. Retry removed
+      - Cleanup / Delete created chat link / Authentication, rate-limit storage, or configuration is unavaila removed
+      - Cleanup / Delete created chat template / API key is missing, malformed, revoked, or its account is unavai removed
+      - Cleanup / Delete created chat template / The account fixed UTC-minute request window is exhausted. Retry removed
+      - Cleanup / Delete created chat template / Authentication, rate-limit storage, or configuration is unavaila removed
+
+Environments
+    ChatBy.Link Test                       no changes
+
+Specs
+  ~ openapi.json                           will push (spec comparison is not supported yet)
+
+Not compared: 1 spec
+
+1 to change, 0 to delete, 1 unchanged, 1 not compared.
+
+Next: postman workspace push --push-strategy force-sync

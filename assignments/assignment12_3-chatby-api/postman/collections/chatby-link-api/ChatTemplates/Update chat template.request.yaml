@@ -1,0 +1,31 @@
+$kind: http-request
+method: PUT
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId'
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "QA Postman template (updated)",
+      "dialogInitiator": "Client",
+      "systemPrompt": "You are a test assistant created by an automated Postman QA run.",
+      "completionMessage": "Thank you, the test conversation is complete."
+    }
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('createdTemplateId')) {
+      console.log('Skipped: run the create request first (createdTemplateId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: pm.test('status is 200', () => pm.response.to.have.status(200));
+  language: text/javascript
+examples: ./.resources/Update chat template.resources/examples
+order: 4000

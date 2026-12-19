@@ -1,0 +1,3 @@
+$kind: collection
+description: Safe checks that need no API key.
+order: 4000

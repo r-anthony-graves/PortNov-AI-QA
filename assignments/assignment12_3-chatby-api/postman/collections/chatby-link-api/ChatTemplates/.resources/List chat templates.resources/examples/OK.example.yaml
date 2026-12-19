@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates?Page=2010737007&PageSize=20&Skip=9748"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: text/plain
+  queryParams:
+    Page: "2010737007"
+    PageSize: "20"
+    Skip: "9748"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "hasNextPage": true,
+        "items": [
+          {
+            "completionMessage": "string",
+            "createdUtc": "2001-09-05T19:51:06.163Z",
+            "dialogInitiator": "string",
+            "id": "14789698-25a5-8cdc-bd52-88f9497f0a87",
+            "openingMessage": "string",
+            "systemPrompt": "string",
+            "title": "string",
+            "updatedUtc": "1959-03-08T17:19:41.883Z"
+          },
+          {
+            "completionMessage": "string",
+            "createdUtc": "1995-10-06T12:29:39.095Z",
+            "dialogInitiator": "string",
+            "id": "d97de316-23da-137b-3c37-f7817cd497d5",
+            "openingMessage": "string",
+            "systemPrompt": "string",
+            "title": "string",
+            "updatedUtc": "1997-03-05T04:24:47.784Z"
+          }
+        ],
+        "page": 7289,
+        "pageSize": 8522,
+        "totalCount": 7851
+      }
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId/links'
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+body:
+  type: json
+  content: |-
+    {}
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: |-
+    if (!pm.environment.get('createdTemplateId')) {
+      console.log('Skipped: needs createdTemplateId.');
+      pm.execution.skipRequest();
+    }
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('status is 400', () => pm.response.to.have.status(400));
+    pm.test('error code is validation_failed', () => pm.expect(pm.response.json().code).to.eql('validation_failed'));
+    if (pm.response.code < 300 && pm.response.json().id) {
+      pm.sendRequest({
+        url: pm.environment.get('baseUrl') + '/api/v1/chat-templates/' + pm.environment.get('createdTemplateId') + '/links/' + pm.response.json().id,
+        method: 'DELETE',
+        header: { Authorization: 'Bearer ' + pm.environment.get('apiKey') }
+      }, (err, res) => console.log('Cleanup of wrongly created resource: ' + (err || res.code)));
+    }
+order: 8000

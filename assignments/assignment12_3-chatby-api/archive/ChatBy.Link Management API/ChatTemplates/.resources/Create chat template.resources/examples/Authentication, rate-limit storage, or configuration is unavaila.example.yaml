@@ -1,0 +1,37 @@
+$kind: http-example
+name: Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "dialogInitiator": "string",
+        "systemPrompt": "string",
+        "title": "string",
+        "completionMessage": "string",
+        "openingMessage": "string"
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+        "status": 503,
+        "code": "service_unavailable",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 5000

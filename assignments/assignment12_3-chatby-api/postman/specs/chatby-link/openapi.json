@@ -1,0 +1,1788 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "ChatBy.Link Management API",
+    "description": "Owner-scoped chat management API. Keys use cbl_sk_v1.<lookup>.<secret>. All keys for an account share a DB-backed fixed UTC-minute rate window; 429 responses include Retry-After.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/chat-templates/{templateId}/links": {
+      "get": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "Skip",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkWriteRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkWriteRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates/{templateId}/links/{linkId}": {
+      "get": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkUpdateRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkUpdateRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatLinkUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates/{templateId}/links/{linkId}/activate": {
+      "post": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates/{templateId}/links/{linkId}/deactivate": {
+      "post": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates/{templateId}/links/{linkId}/regenerate": {
+      "post": {
+        "tags": [
+          "ChatLinks"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-sessions": {
+      "get": {
+        "tags": [
+          "ChatSessions"
+        ],
+        "parameters": [
+          {
+            "name": "chatTemplateId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "Skip",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-sessions/{sessionId}": {
+      "get": {
+        "tags": [
+          "ChatSessions"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-sessions/{sessionId}/messages": {
+      "get": {
+        "tags": [
+          "ChatSessions"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "Skip",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-sessions/{sessionId}/structured-data": {
+      "get": {
+        "tags": [
+          "ChatSessions"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates": {
+      "get": {
+        "tags": [
+          "ChatTemplates"
+        ],
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "Skip",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portal.Models.ManagementApi.PagedResponse`1[[Portal.Models.ManagementApi.ChatTemplateResponse, Portal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portal.Models.ManagementApi.PagedResponse`1[[Portal.Models.ManagementApi.ChatTemplateResponse, Portal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portal.Models.ManagementApi.PagedResponse`1[[Portal.Models.ManagementApi.ChatTemplateResponse, Portal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ChatTemplates"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat-templates/{templateId}": {
+      "get": {
+        "tags": [
+          "ChatTemplates"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ChatTemplates"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Request validation failed.",
+                  "status": 400,
+                  "code": "validation_failed",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ChatTemplates"
+        ],
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "API key is missing, malformed, revoked, or its account is unavailable.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+                  "status": 401,
+                  "code": "unauthorized",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+                  "status": 429,
+                  "code": "rate_limited",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Positive seconds until the next UTC minute window.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "type": "about:blank",
+                  "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+                  "status": 503,
+                  "code": "service_unavailable",
+                  "correlationId": "00-safe-correlation-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Portal.Models.ManagementApi.ChatLinkUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 0,
+            "nullable": true
+          },
+          "openLimit": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "passwordProtected": {
+            "type": "boolean"
+          },
+          "usageMode": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "usageMode"
+        ]
+      },
+      "Portal.Models.ManagementApi.ChatLinkWriteRequest": {
+        "type": "object",
+        "properties": {
+          "chatLinkServerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 0,
+            "nullable": true
+          },
+          "identifier": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3,
+            "nullable": true
+          },
+          "identifierType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "openLimit": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "passwordProtected": {
+            "type": "boolean"
+          },
+          "usageMode": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "identifierType",
+          "usageMode"
+        ]
+      },
+      "Portal.Models.ManagementApi.ChatTemplateResponse": {
+        "type": "object",
+        "properties": {
+          "completionMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dialogInitiator": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "openingMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemPrompt": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Portal.Models.ManagementApi.ChatTemplateWriteRequest": {
+        "type": "object",
+        "properties": {
+          "completionMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "dialogInitiator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "openingMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemPrompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "dialogInitiator",
+          "systemPrompt",
+          "title"
+        ]
+      },
+      "Portal.Models.ManagementApi.PagedResponse`1[[Portal.Models.ManagementApi.ChatTemplateResponse, Portal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+        "type": "object",
+        "properties": {
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Portal.Models.ManagementApi.ChatTemplateResponse"
+            },
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "ManagementApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "cbl_sk_v1.<lookup>.<secret>",
+        "description": "API key created on the Portal API Access page. It is shown only once and remains valid until revoked."
+      }
+    }
+  },
+  "security": [
+    {
+      "ManagementApiKey": []
+    }
+  ]
+}

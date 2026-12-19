@@ -1,0 +1,23 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId/links/:linkId'
+headers:
+  Accept: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+- key: linkId
+  value: '{{createdLinkId}}'
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('createdTemplateId') || !pm.environment.get('createdLinkId')) {
+      console.log('Skipped: run the create request first (createdTemplateId, createdLinkId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: pm.test('status is 200', () => pm.response.to.have.status(200));
+  language: text/javascript
+examples: ./.resources/Get chat link.resources/examples
+order: 3000

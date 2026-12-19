@@ -1,0 +1,251 @@
+Running your collection...
+postman
+
+ChatBy.Link API from swagger.json
+
+Folder Negative checks
+Sub-folder Missing API key is rejected
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates [401 Unauthorized, 491 B, 75 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  1. error code is unauthorized
+
+Folder ChatTemplates without key
+Sub-folder Create chat template without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates [401 Unauthorized, 491 B, 24 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  2. error code is unauthorized
+
+Sub-folder Get chat template without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  3. error code is unauthorized
+
+Sub-folder Update chat template without key
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  4. error code is unauthorized
+
+Sub-folder Delete chat template without key
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  5. error code is unauthorized
+
+Folder ChatLinks without key
+Sub-folder List chat links without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links [401 Unauthorized, 534 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  6. error code is unauthorized
+
+Sub-folder Create chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links [401 Unauthorized, 534 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  7. error code is unauthorized
+
+Sub-folder Get chat link without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 25 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  8. error code is unauthorized
+
+Sub-folder Update chat link without key
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+  9. error code is unauthorized
+
+Sub-folder Delete chat link without key
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 10. error code is unauthorized
+
+Sub-folder Activate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/activate [401 Unauthorized, 580 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 11. error code is unauthorized
+
+Sub-folder Deactivate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/deactivate [401 Unauthorized, 582 B, 28 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 12. error code is unauthorized
+
+Sub-folder Regenerate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/regenerate [401 Unauthorized, 582 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 13. error code is unauthorized
+
+Folder ChatSessions without key
+Sub-folder List chat sessions without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions [401 Unauthorized, 490 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 14. error code is unauthorized
+
+Sub-folder Get chat session without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 527 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 15. error code is unauthorized
+
+Sub-folder List session messages without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000/messages [401 Unauthorized, 536 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 16. error code is unauthorized
+
+Sub-folder Get session structured data without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000/structured-data [401 Unauthorized, 543 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 17. error code is unauthorized
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  17 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  17 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   0 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                  68 |                 17 |
+----------------------------------------------------------------------
+| total run duration: 1038 ms                                        |
+----------------------------------------------------------------------
+| total data received: 4.87 KB (approx)                              |
+----------------------------------------------------------------------
+| average response time: 26 ms [min: 22 ms, max: 75 ms, s.d.: 12 ms] |
+----------------------------------------------------------------------
+
+   #  failure         detail                                                                                        
+                                                                                                                    
+ 01.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / Missing API key is rejected"                                        
+                                                                                                                    
+ 02.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Create chat template without key"       
+                                                                                                                    
+ 03.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Get chat template without key"          
+                                                                                                                    
+ 04.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Update chat template without key"       
+                                                                                                                    
+ 05.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Delete chat template without key"       
+                                                                                                                    
+ 06.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / List chat links without key"                
+                                                                                                                    
+ 07.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Create chat link without key"               
+                                                                                                                    
+ 08.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Get chat link without key"                  
+                                                                                                                    
+ 09.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Update chat link without key"               
+                                                                                                                    
+ 10.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Delete chat link without key"               
+                                                                                                                    
+ 11.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Activate chat link without key"             
+                                                                                                                    
+ 12.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Deactivate chat link without key"           
+                                                                                                                    
+ 13.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Regenerate chat link without key"           
+                                                                                                                    
+ 14.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / List chat sessions without key"          
+                                                                                                                    
+ 15.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / Get chat session without key"            
+                                                                                                                    
+ 16.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / List session messages without key"       
+                                                                                                                    
+ 17.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / Get session structured data without key" 

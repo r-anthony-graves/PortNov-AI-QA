@@ -1,0 +1,455 @@
+Running your collection...
+postman
+
+ChatBy.Link API from swagger.json
+
+Folder ChatTemplates
+Sub-folder List chat templates
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates?Page=1&PageSize=20 [200 OK, 3.37 KB, 86 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+  Pass  matches the paged template shape
+
+Sub-folder Create chat template
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates [201 Created, 698 B, 36 ms]
+  Pass  no unexpected server error
+  1. status is 200
+  Pass  created resource has an id
+
+Sub-folder Get chat template
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603 [200 OK, 590 B, 29 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Update chat template
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603 [200 OK, 590 B, 31 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Create chat template without required fields
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates [400 Bad Request, 712 B, 28 ms]
+  Pass  no unexpected server error
+  2. error follows the problem+json contract
+  Pass  status is 400
+  3. error code is validation_failed
+
+Sub-folder Update chat template without required fields
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603 [400 Bad Request, 712 B, 29 ms]
+  Pass  no unexpected server error
+  4. error follows the problem+json contract
+  Pass  status is 400
+  5. error code is validation_failed
+
+Folder ChatLinks
+Sub-folder Create chat link
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links [201 Created, 761 B, 33 ms]
+  Pass  no unexpected server error
+  6. status is 200
+  Pass  created resource has an id
+
+Sub-folder List chat links
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links?Page=1&PageSize=20 [200 OK, 678 B, 32 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Get chat link
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87 [200 OK, 608 B, 29 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Update chat link
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87 [200 OK, 619 B, 30 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Deactivate chat link
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87/deactivate [200 OK, 646 B, 32 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Activate chat link
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87/activate [200 OK, 619 B, 31 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Regenerate chat link
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87/regenerate [200 OK, 619 B, 30 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Create chat link without required fields
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links [201 Created, 748 B, 43 ms]
+  Pass  no unexpected server error
+  7. status is 400
+  8. error code is validation_failed
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/a0aa4c73-827b-4eb9-884d-367f5d0495eb [errored]
+     Could not read response data.
+  -
+  | 'Cleanup of wrongly created resource: 204'
+  -
+
+Sub-folder Update chat link without required fields
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87 [200 OK, 596 B, 31 ms]
+  Pass  no unexpected server error
+  9. status is 400
+ 10. error code is validation_failed
+
+Folder ChatSessions
+Sub-folder List chat sessions
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions?Page=1&PageSize=20 [200 OK, 628 B, 31 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Get chat session
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/1e5b5c89-7a42-4690-8d2b-1f4f124d920a [200 OK, 558 B, 29 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder List session messages
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/1e5b5c89-7a42-4690-8d2b-1f4f124d920a/messages?Page=1&PageSize=20 [200 OK, 1.01 KB, 32 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Sub-folder Get session structured data
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/1e5b5c89-7a42-4690-8d2b-1f4f124d920a/structured-data [200 OK, 335 B, 32 ms]
+  Pass  no unexpected server error
+  Pass  status is 200
+
+Folder Negative checks
+Sub-folder Missing API key is rejected
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates [401 Unauthorized, 491 B, 25 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 11. error code is unauthorized
+
+Folder ChatTemplates without key
+Sub-folder Create chat template without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates [401 Unauthorized, 491 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 12. error code is unauthorized
+
+Sub-folder Get chat template without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 13. error code is unauthorized
+
+Sub-folder Update chat template without key
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 14. error code is unauthorized
+
+Sub-folder Delete chat template without key
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 528 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 15. error code is unauthorized
+
+Folder ChatLinks without key
+Sub-folder List chat links without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links [401 Unauthorized, 534 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 16. error code is unauthorized
+
+Sub-folder Create chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links [401 Unauthorized, 534 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 17. error code is unauthorized
+
+Sub-folder Get chat link without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 18. error code is unauthorized
+
+Sub-folder Update chat link without key
+
+  PUT https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 19. error code is unauthorized
+
+Sub-folder Delete chat link without key
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 571 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 20. error code is unauthorized
+
+Sub-folder Activate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/activate [401 Unauthorized, 580 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 21. error code is unauthorized
+
+Sub-folder Deactivate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/deactivate [401 Unauthorized, 582 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 22. error code is unauthorized
+
+Sub-folder Regenerate chat link without key
+
+  POST https://platform-test.chatby.link/api/v1/chat-templates/00000000-0000-0000-0000-000000000000/links/00000000-0000-0000-0000-000000000000/regenerate [401 Unauthorized, 582 B, 22 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 23. error code is unauthorized
+
+Folder ChatSessions without key
+Sub-folder List chat sessions without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions [401 Unauthorized, 490 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 24. error code is unauthorized
+
+Sub-folder Get chat session without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 527 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 25. error code is unauthorized
+
+Sub-folder List session messages without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000/messages [401 Unauthorized, 536 B, 23 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 26. error code is unauthorized
+
+Sub-folder Get session structured data without key
+
+  GET https://platform-test.chatby.link/api/v1/chat-sessions/00000000-0000-0000-0000-000000000000/structured-data [401 Unauthorized, 543 B, 24 ms]
+  Pass  no unexpected server error
+  Pass  error follows the problem+json contract
+  Pass  status is 401
+ 27. error code is unauthorized
+
+Folder Cleanup
+Sub-folder Delete created chat link
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603/links/83871578-b506-4bb7-a06a-640d4cfdac87 [204 No Content, 152 B, 32 ms]
+  Pass  no unexpected server error
+ 28. status is 200
+
+Sub-folder Delete created chat template
+
+  DELETE https://platform-test.chatby.link/api/v1/chat-templates/a87ebee3-424d-40aa-9f10-6ff993b2d603 [204 No Content, 152 B, 29 ms]
+  Pass  no unexpected server error
+ 29. status is 200
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  38 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  38 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                  17 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                 119 |                 29 |
+----------------------------------------------------------------------
+| total run duration: 2.1 s                                          |
+----------------------------------------------------------------------
+| total data received: 15.22 KB (approx)                             |
+----------------------------------------------------------------------
+| average response time: 29 ms [min: 22 ms, max: 86 ms, s.d.: 10 ms] |
+----------------------------------------------------------------------
+
+   #  failure         detail                                                                                        
+                                                                                                                    
+ 01.  AssertionError  status is 200                                                                                 
+                      expected response to have status code 200 but got 201                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "ChatTemplates / Create chat template"                                                 
+                                                                                                                    
+ 02.  AssertionError  error follows the problem+json contract                                                       
+                      expected undefined to be a string                                                             
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatTemplates / Create chat template without required fields"                         
+                                                                                                                    
+ 03.  AssertionError  error code is validation_failed                                                               
+                      expected undefined to deeply equal 'validation_failed'                                        
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatTemplates / Create chat template without required fields"                         
+                                                                                                                    
+ 04.  AssertionError  error follows the problem+json contract                                                       
+                      expected undefined to be a string                                                             
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatTemplates / Update chat template without required fields"                         
+                                                                                                                    
+ 05.  AssertionError  error code is validation_failed                                                               
+                      expected undefined to deeply equal 'validation_failed'                                        
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatTemplates / Update chat template without required fields"                         
+                                                                                                                    
+ 06.  AssertionError  status is 200                                                                                 
+                      expected response to have status code 200 but got 201                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "ChatLinks / Create chat link"                                                         
+                                                                                                                    
+ 07.  AssertionError  status is 400                                                                                 
+                      expected response to have status code 400 but got 201                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "ChatLinks / Create chat link without required fields"                                 
+                                                                                                                    
+ 08.  AssertionError  error code is validation_failed                                                               
+                      expected undefined to deeply equal 'validation_failed'                                        
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatLinks / Create chat link without required fields"                                 
+                                                                                                                    
+ 09.  AssertionError  status is 400                                                                                 
+                      expected response to have status code 400 but got 200                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "ChatLinks / Update chat link without required fields"                                 
+                                                                                                                    
+ 10.  AssertionError  error code is validation_failed                                                               
+                      expected undefined to deeply equal 'validation_failed'                                        
+                      at assertion:1 in test-script                                                                 
+                      inside "ChatLinks / Update chat link without required fields"                                 
+                                                                                                                    
+ 11.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / Missing API key is rejected"                                        
+                                                                                                                    
+ 12.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Create chat template without key"       
+                                                                                                                    
+ 13.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Get chat template without key"          
+                                                                                                                    
+ 14.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Update chat template without key"       
+                                                                                                                    
+ 15.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatTemplates without key / Delete chat template without key"       
+                                                                                                                    
+ 16.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / List chat links without key"                
+                                                                                                                    
+ 17.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Create chat link without key"               
+                                                                                                                    
+ 18.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Get chat link without key"                  
+                                                                                                                    
+ 19.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Update chat link without key"               
+                                                                                                                    
+ 20.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Delete chat link without key"               
+                                                                                                                    
+ 21.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Activate chat link without key"             
+                                                                                                                    
+ 22.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Deactivate chat link without key"           
+                                                                                                                    
+ 23.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatLinks without key / Regenerate chat link without key"           
+                                                                                                                    
+ 24.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / List chat sessions without key"          
+                                                                                                                    
+ 25.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / Get chat session without key"            
+                                                                                                                    
+ 26.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / List session messages without key"       
+                                                                                                                    
+ 27.  AssertionError  error code is unauthorized                                                                    
+                      expected 'api_key_invalid' to deeply equal 'unauthorized'                                     
+                      at assertion:1 in test-script                                                                 
+                      inside "Negative checks / ChatSessions without key / Get session structured data without key" 
+                                                                                                                    
+ 28.  AssertionError  status is 200                                                                                 
+                      expected response to have status code 200 but got 204                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "Cleanup / Delete created chat link"                                                   
+                                                                                                                    
+ 29.  AssertionError  status is 200                                                                                 
+                      expected response to have status code 200 but got 204                                         
+                      at assertion:0 in test-script                                                                 
+                      inside "Cleanup / Delete created chat template"                                               

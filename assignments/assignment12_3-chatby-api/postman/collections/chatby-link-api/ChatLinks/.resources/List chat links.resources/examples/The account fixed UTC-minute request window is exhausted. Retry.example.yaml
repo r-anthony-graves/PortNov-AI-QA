@@ -1,0 +1,44 @@
+$kind: http-example
+name: The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates/:templateId/links?Page=2010737007&PageSize=20&Skip=9748"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  queryParams:
+    Page: "2010737007"
+    PageSize: "20"
+    Skip: "9748"
+  pathVariables:
+    - key: templateId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    - key: Retry-After
+      value: "9045"
+      disabled: false
+      description: Positive seconds until the next UTC minute window.
+    - key: Content-Type
+      value: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "The account fixed UTC-minute request window is exhausted. Retry after the response Retry-After value.",
+        "status": 429,
+        "code": "rate_limited",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 3000

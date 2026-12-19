@@ -1,0 +1,40 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId/links'
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+body:
+  type: json
+  content: |-
+    {
+      "identifierType": "Random",
+      "usageMode": "Reusable",
+      "displayName": "QA Postman link",
+      "passwordProtected": false
+    }
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('createdTemplateId')) {
+      console.log('Skipped: run the create request first (createdTemplateId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: |-
+    pm.test('status is 200', () => pm.response.to.have.status(200));
+    if (pm.response.code >= 200 && pm.response.code < 300) {
+      const body = pm.response.json();
+      pm.test('created resource has an id', () => pm.expect(body.id).to.be.a('string'));
+      if (body.id) {
+        pm.environment.set('createdLinkId', body.id);
+        pm.environment.set('linkId', body.id);
+      }
+    }
+  language: text/javascript
+examples: ./.resources/Create chat link.resources/examples
+order: 1000

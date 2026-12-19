@@ -1,0 +1,27 @@
+$kind: http-request
+method: PUT
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId'
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+body:
+  type: json
+  content: |-
+    {}
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: |-
+    if (!pm.environment.get('createdTemplateId')) {
+      console.log('Skipped: needs createdTemplateId.');
+      pm.execution.skipRequest();
+    }
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('status is 400', () => pm.response.to.have.status(400));
+    pm.test('error code is validation_failed', () => pm.expect(pm.response.json().code).to.eql('validation_failed'));
+order: 6000

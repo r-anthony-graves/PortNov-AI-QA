@@ -1,0 +1,37 @@
+$kind: http-example
+name: API key is missing, malformed, revoked, or its account is unavailable.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "dialogInitiator": "string",
+        "systemPrompt": "string",
+        "title": "string",
+        "completionMessage": "string",
+        "openingMessage": "string"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+        "status": 401,
+        "code": "unauthorized",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 3000

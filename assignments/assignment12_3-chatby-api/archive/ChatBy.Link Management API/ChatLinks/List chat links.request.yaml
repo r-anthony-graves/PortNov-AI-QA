@@ -1,0 +1,35 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/api/v1/chat-templates/:templateId/links?Page={{page}}&PageSize={{pageSize}}'
+headers:
+  Accept: application/json
+queryParams:
+- key: Page
+  value: '{{page}}'
+- key: PageSize
+  value: '{{pageSize}}'
+- key: Skip
+  value: '0'
+  disabled: true
+pathVariables:
+- key: templateId
+  value: '{{createdTemplateId}}'
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('createdTemplateId')) {
+      console.log('Skipped: run the create request first (createdTemplateId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: |-
+    pm.test('status is 200', () => pm.response.to.have.status(200));
+    if (pm.response.code === 200 && !pm.environment.get('linkId')) {
+      const body = pm.response.json();
+      const first = (body.items || [])[0];
+      if (first && first.id) pm.environment.set('linkId', first.id);
+    }
+  language: text/javascript
+examples: ./.resources/List chat links.resources/examples
+order: 2000

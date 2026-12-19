@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates/:templateId/links/:linkId"
+  method: PUT
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: templateId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+    - key: linkId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "usageMode": "string",
+        "displayName": "string",
+        "openLimit": 1974793594,
+        "password": "string",
+        "passwordProtected": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 1000

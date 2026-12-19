@@ -1,0 +1,12 @@
+cloudResources:
+  collections:
+    ../postman/collections/chatby-link-api: 58968112-94f69d78-5232-4664-a344-5c9b22e2e17a
+  environments:
+    ../postman/environments/chatby-link-test.environment.yaml: 58968112-c1ef9c8f-efb3-4d0b-bfc2-9c6d7fe32d37
+  specs:
+    ../postman/specs/chatby-link/openapi.json: cd6ea343-8e1c-4780-9d1e-a202c9079b6e
+resourceNameMappings:
+  specs:
+    - ../postman/specs/chatby-link/openapi.json: openapi.json
+workspace:
+  id: 24b7049e-03ec-4805-9a89-8d337833e8c5

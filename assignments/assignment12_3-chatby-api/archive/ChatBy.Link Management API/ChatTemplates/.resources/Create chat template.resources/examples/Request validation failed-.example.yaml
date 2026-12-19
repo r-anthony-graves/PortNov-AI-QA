@@ -1,0 +1,37 @@
+$kind: http-example
+name: Request validation failed.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "dialogInitiator": "string",
+        "systemPrompt": "string",
+        "title": "string",
+        "completionMessage": "string",
+        "openingMessage": "string"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "Request validation failed.",
+        "status": 400,
+        "code": "validation_failed",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 2000

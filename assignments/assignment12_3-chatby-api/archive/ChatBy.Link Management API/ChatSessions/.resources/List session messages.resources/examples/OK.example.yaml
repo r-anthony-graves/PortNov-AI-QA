@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/chat-sessions/:sessionId/messages?Page=2010737007&PageSize=20&Skip=9748"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    Page: "2010737007"
+    PageSize: "20"
+    Skip: "9748"
+  pathVariables:
+    - key: sessionId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 1000

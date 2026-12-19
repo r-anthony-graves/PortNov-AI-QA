@@ -1,0 +1,29 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/api/v1/chat-sessions/:sessionId/messages?Page={{page}}&PageSize={{pageSize}}'
+headers:
+  Accept: application/json
+queryParams:
+- key: Page
+  value: '{{page}}'
+- key: PageSize
+  value: '{{pageSize}}'
+- key: Skip
+  value: '0'
+  disabled: true
+pathVariables:
+- key: sessionId
+  value: '{{sessionId}}'
+scripts:
+- type: beforeRequest
+  code: |-
+    if (!pm.environment.get('sessionId')) {
+      console.log('Skipped: run the create request first (sessionId is empty).');
+      pm.execution.skipRequest();
+    }
+  language: text/javascript
+- type: afterResponse
+  code: pm.test('status is 200', () => pm.response.to.have.status(200));
+  language: text/javascript
+examples: ./.resources/List session messages.resources/examples
+order: 3000

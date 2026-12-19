@@ -1,0 +1,35 @@
+$kind: http-example
+name: Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.
+request:
+  url: "{{baseUrl}}/api/v1/chat-sessions?chatTemplateId=dafdf14c-be10-c099-4f0d-43841b154791&Page=2010737007&PageSize=20&Skip=9748"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  queryParams:
+    chatTemplateId: dafdf14c-be10-c099-4f0d-43841b154791
+    Page: "2010737007"
+    PageSize: "20"
+    Skip: "9748"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "Authentication, rate-limit storage, or configuration is unavailable; the request fails closed.",
+        "status": 503,
+        "code": "service_unavailable",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 4000

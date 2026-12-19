@@ -1,0 +1,37 @@
+name: ChatBy.Link Test
+values:
+- key: baseUrl
+  value: https://platform-test.chatby.link
+  enabled: true
+  type: default
+  description: ChatBy.Link test environment
+- key: apiKey
+  value: 'cbl_sk_v1.DLFcJHRzHOWUPJCsJVhTGA.af7cfnFomTzU2IHxkNBiQQj1VeX-bT_9_28J9PD_h2o'
+  enabled: true
+  type: secret
+  description: Management API key (cbl_sk_v1...) from the Portal API Access page
+- key: templateId
+  value: ''
+  enabled: true
+  type: default
+  description: Last template listed or created; only the optional session filter refers to it
+- key: linkId
+  value: ''
+  enabled: true
+  type: default
+  description: Last link created or listed; no request depends on it
+- key: sessionId
+  value: ''
+  enabled: true
+  type: default
+  description: Chat session; filled from list
+- key: createdTemplateId
+  value: ''
+  enabled: true
+  type: default
+  description: Set by Create chat template; target of update and delete
+- key: createdLinkId
+  value: ''
+  enabled: true
+  type: default
+  description: Set by Create chat link; target of update and delete

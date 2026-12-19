@@ -1,0 +1,35 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/v1/chat-templates'
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "QA Postman template {{$timestamp}}",
+      "dialogInitiator": "Client",
+      "systemPrompt": "You are a test assistant created by an automated Postman QA run.",
+      "completionMessage": "Thank you, the test conversation is complete."
+    }
+scripts:
+- type: beforeRequest
+  code: |-
+    // This run uses only ids it creates itself: forget the ones left from an earlier run.
+    ['createdTemplateId', 'templateId', 'createdLinkId', 'linkId'].forEach(k => pm.environment.set(k, ''));
+  language: text/javascript
+- type: afterResponse
+  code: |-
+    pm.test('status is 200', () => pm.response.to.have.status(200));
+    if (pm.response.code >= 200 && pm.response.code < 300) {
+      const body = pm.response.json();
+      pm.test('created resource has an id', () => pm.expect(body.id).to.be.a('string'));
+      if (body.id) {
+        pm.environment.set('createdTemplateId', body.id);
+        pm.environment.set('templateId', body.id);
+      }
+    }
+  language: text/javascript
+examples: ./.resources/Create chat template.resources/examples
+order: 1000

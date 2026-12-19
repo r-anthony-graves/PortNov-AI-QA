@@ -1,0 +1,39 @@
+$kind: http-example
+name: API key is missing, malformed, revoked, or its account is unavailable.
+request:
+  url: "{{baseUrl}}/api/v1/chat-templates/:templateId/links?Page=2010737007&PageSize=20&Skip=9748"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/problem+json
+  queryParams:
+    Page: "2010737007"
+    PageSize: "20"
+    Skip: "9748"
+  pathVariables:
+    - key: templateId
+      value: dafdf14c-be10-c099-4f0d-43841b154791
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "about:blank",
+        "title": "API key is missing, malformed, revoked, or its account is unavailable.",
+        "status": 401,
+        "code": "unauthorized",
+        "correlationId": "00-safe-correlation-id"
+      }
+order: 2000

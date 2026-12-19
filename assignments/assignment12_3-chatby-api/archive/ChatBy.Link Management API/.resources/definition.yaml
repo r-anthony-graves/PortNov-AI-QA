@@ -1,0 +1,30 @@
+$kind: collection
+description: |-
+  Owner-scoped chat management API. Keys use cbl_sk_v1.<lookup>.<secret>. All keys for an account share a DB-backed fixed UTC-minute rate window; 429 responses include Retry-After.
+
+  Select the 'ChatBy.Link Test' environment and set apiKey. Write requests act only on the template and link this collection creates (createdTemplateId, createdLinkId); they are skipped while those are empty.
+variables:
+  page: '1'
+  pageSize: '20'
+auth:
+  type: bearer
+  credentials:
+  - key: token
+    value: '{{apiKey}}'
+scripts:
+- type: http:afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('no unexpected server error', () => pm.expect(pm.response.code === 500).to.be.false);
+    if (pm.response.code >= 400) {
+      pm.test('error follows the problem+json contract', () => {
+        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json');
+        const body = pm.response.json();
+        pm.expect(body.status).to.eql(pm.response.code);
+        pm.expect(body.code).to.be.a('string');
+        pm.expect(body.correlationId).to.be.a('string');
+      });
+    }
+    if (pm.response.code === 429) {
+      pm.test('429 includes Retry-After', () => pm.response.to.have.header('Retry-After'));
+    }

@@ -1,0 +1,6 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../postman/specs/chatby-link/openapi.json
+      collection: ../postman/collections/chatby-link-api
+      options:
+        folderStrategy: Tags

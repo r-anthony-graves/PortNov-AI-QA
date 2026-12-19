@@ -1,0 +1,24 @@
+{
+  "projectKey" : {
+    "project" : "AIQO26"
+  },
+  "field" : {
+    "Components" : "components",
+    "Action" : "Action",
+    "Description" : "description",
+    "Test Set Keys" : "customfield_10113",
+    "Priority" : "priority",
+    "Test Repository Path" : "customfield_10117",
+    "Test Case ID" : "Test Case Identifier",
+    "Summary" : "summary",
+    "Labels" : "labels",
+    "Data" : "Data",
+    "Expected Result" : "Expected Result"
+  },
+  "link" : { },
+  "projectSelection" : {
+    "project" : "true"
+  },
+  "projectName" : { },
+  "value" : { }
+}
