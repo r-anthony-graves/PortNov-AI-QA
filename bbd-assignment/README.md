@@ -21,7 +21,7 @@ Clone the repository and enter the project directory:
 
 ```bash
 git clone https://github.com/ArtemOganesyan/python-playwright.git
-cd python-playwright
+cd bbd-assignment
 ```
 
 Create and activate a virtual environment:
@@ -130,7 +130,7 @@ The Microsoft Playwright Test extension for VS Code discovers JavaScript/TypeScr
 Use Python Playwright codegen instead:
 
 ```bash
-python record.py
+python test_not_sample.py
 ```
 
 By default this opens `https://nop-qa.portnov.com/` and saves generated pytest code to `tests/recorded_test.py`.
