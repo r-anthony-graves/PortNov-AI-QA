@@ -1,6 +1,6 @@
 """Builds the Hoppscotch version of the license plate tests.
 
-Run build_collection.py in ..\\license-plate-tests first, then:
+Run build_collection.py in ..\\postman first, then:
     python build_hoppscotch.py
 
 Output (Postman v2.1 format, which Hoppscotch imports):
@@ -17,7 +17,7 @@ import pathlib
 import re
 
 HERE = pathlib.Path(__file__).resolve().parent
-SOURCE = HERE.parent / "license-plate-tests"
+SOURCE = HERE.parent / "postman"
 
 collection = json.loads((SOURCE / "license-plate.postman_collection.json").read_text(encoding="utf-8"))
 local_env = json.loads((SOURCE / "local.postman_environment.json").read_text(encoding="utf-8-sig"))

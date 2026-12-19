@@ -1,7 +1,7 @@
 # ChatBy.Link: Session 2 — Test Coverage and Test Cases
 
 **Scope**: FA-02 User profile and account settings, FA-03 Quick Setup, FA-04 Chat-template management, FA-05 Prompt editor and reusable templates, FA-06 Chat links and access controls
-**Sources**: `ai_qa_docs/docs/ChatBy.Link-BRD.md` (§5.2.1, §5.2.2, §8), `ai_qa_docs/docs/Feature-Backlog.md`, feature specs under `ai_qa_docs/specs/` (FB-005, FB-006, FB-024, FB-028, FB-035, FB-039, FB-059, FB-060, FB-062, FB-071) and related fixes (FIX-060, FIX-061, FIX-063, FIX-083, FIX-086, FIX-088, FIX-089, FIX-090, FIX-092)
+**Sources**: `docs/product/ChatBy.Link-BRD.md` (§5.2.1, §5.2.2, §8), `docs/product/Feature-Backlog.md`, feature specs under `ai_qa_docs/specs/` (FB-005, FB-006, FB-024, FB-028, FB-035, FB-039, FB-059, FB-060, FB-062, FB-071) and related fixes (FIX-060, FIX-061, FIX-063, FIX-083, FIX-086, FIX-088, FIX-089, FIX-090, FIX-092)
 **Test environment**: Portal `http://localhost:64921` (docker compose stack from `Util/docker-compose.yml`); ChatWebApp public base URL from `Server__ChatBaseUrl`, default `https://chatby.link`
 **Test accounts** (to be seeded before execution): `qa.free@example.test` (Free plan), `qa.pro@example.test` (Pro plan), `qa.business@example.test` (Business plan), `qa.other@example.test` (second owner for authorization checks). Password: per seed script.
 **Date**: 2026-11-19

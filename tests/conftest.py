@@ -10,7 +10,7 @@ from typing import Generator
 import pytest
 from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
 
-from config import config
+from ai_qa.config import config
 
 
 REPORTS_DIR = Path("test-reports")

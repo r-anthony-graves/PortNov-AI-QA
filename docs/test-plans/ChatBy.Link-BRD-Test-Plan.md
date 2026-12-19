@@ -188,7 +188,7 @@ Severity and priority are both used to classify defects and decide when they are
 
 | Process | Tool |
 |---|---|
-| Test case design and management | Markdown test plans in the repo (`ai_qa_docs/test_plan/`) |
+| Test case design and management | Markdown test plans in the repo (`docs/test-plans/`) |
 | Test case tracking and RTM | Markdown RTM (section 11); spreadsheet only if the team requires one |
 | Manual test execution | Browsers: Chrome, Firefox, Edge (desktop); iOS Safari and Android Chrome (mobile) |
 | API checks | Postman CLI (installed on this machine) |

@@ -1,9 +1,9 @@
 {
   "cucumber.features": [
-    "bdd/features/**/*.feature"
+    "tests/ui/bdd/features/**/*.feature"
   ],
   "cucumber.glue": [
-    "bdd/steps/**/*.py"
+    "tests/ui/bdd/steps/**/*.py"
   ],
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,

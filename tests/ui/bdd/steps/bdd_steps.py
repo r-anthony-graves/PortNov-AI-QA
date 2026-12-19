@@ -7,7 +7,7 @@ from typing import Any
 from playwright.sync_api import Page, expect
 from pytest_bdd import given, parsers, then, when
 
-from config import config
+from ai_qa.config import config
 
 
 WAIT_TIMEOUT = config.timeouts.wait

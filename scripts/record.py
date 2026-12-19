@@ -9,7 +9,7 @@ from pathlib import Path
 def main() -> int:
     parser = argparse.ArgumentParser(description="Record a Python pytest Playwright test.")
     parser.add_argument("url", nargs="?", default="https://nop-qa.portnov.com/")
-    parser.add_argument("-o", "--output", default="tests/recorded_test.py")
+    parser.add_argument("-o", "--output", default="tests/ui/recorded_test.py")
     parser.add_argument("-b", "--browser", default="chromium", choices=["chromium", "firefox", "webkit"])
     parser.add_argument("--viewport-size", default="1440,1000")
     args = parser.parse_args()

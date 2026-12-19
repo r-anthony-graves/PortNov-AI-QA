@@ -3,7 +3,7 @@ rem One-time setup: creates this project's own virtual environment (.venv)
 rem inside this folder. Nothing is installed outside it except Playwright's
 rem browser binaries, which go to %LOCALAPPDATA%\ms-playwright.
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 set PY=python
 where python >nul 2>nul || set PY=py -3

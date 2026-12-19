@@ -20,8 +20,8 @@ Install:
 Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/ArtemOganesyan/python-playwright.git
-cd bbd-assignment
+git clone https://github.com/r-anthony-graves/PortNov-AI-QA.git
+cd PortNov-AI-QA
 ```
 
 Create and activate a virtual environment:
@@ -54,7 +54,7 @@ cp .env.example .env
 
 ## Configuration
 
-Configuration is loaded from `.env` by `config.py`.
+Configuration is loaded from `.env` by `src/ai_qa/config.py`.
 
 Important variables:
 - `BROWSER`: `chromium`, `firefox`, or `webkit`
@@ -71,10 +71,10 @@ The repository includes `.vscode/settings.json` so VS Code can discover Python t
 ```json
 {
   "cucumber.features": [
-    "bdd/features/**/*.feature"
+    "tests/ui/bdd/features/**/*.feature"
   ],
   "cucumber.glue": [
-    "bdd/steps/**/*.py"
+    "tests/ui/bdd/steps/**/*.py"
   ],
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
@@ -114,7 +114,7 @@ pytest -m bdd1
 Run a single test file:
 
 ```bash
-pytest tests/test_bdd.py
+pytest tests/ui/test_bdd.py
 ```
 
 Run tests by name:
@@ -130,15 +130,15 @@ The Microsoft Playwright Test extension for VS Code discovers JavaScript/TypeScr
 Use Python Playwright codegen instead:
 
 ```bash
-python test_not_sample.py
+python scripts/record.py
 ```
 
-By default this opens `https://nop-qa.portnov.com/` and saves generated pytest code to `tests/recorded_test.py`.
+By default this opens `https://nop-qa.portnov.com/` and saves generated pytest code to `tests/ui/recorded_test.py`.
 
 You can also run codegen directly:
 
 ```bash
-python -m playwright codegen --target python-pytest --output tests/recorded_test.py https://nop-qa.portnov.com/
+python -m playwright codegen --target python-pytest --output tests/ui/recorded_test.py https://nop-qa.portnov.com/
 ```
 
 In VS Code, run the task `Record Python Playwright test` from `Terminal -> Run Task`.
@@ -167,16 +167,17 @@ Runtime artifacts are written to:
 
 ```text
 .
-├── bdd/
-│   ├── features/
-│   │   └── bdd.feature
-│   └── steps/
-│       └── bdd_steps.py
+├── src/ai_qa/config.py           settings loaded from .env
 ├── tests/
-│   ├── test_bdd.py
-│   └── test_quote_form.py
-├── config.py
-├── conftest.py
+│   ├── conftest.py               browser, context and page fixtures
+│   └── ui/
+│       ├── bdd/features/         Gherkin scenarios
+│       ├── bdd/steps/            step definitions
+│       ├── test_bdd.py
+│       ├── test_login_chatby.py
+│       ├── test_nop_product_navigation.py
+│       └── test_quote_form.py
+├── scripts/                      setup.bat, run_bdd.bat, record.py
 ├── pytest.ini
 ├── requirements.txt
 └── .env.example

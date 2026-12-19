@@ -7,7 +7,7 @@ const plates = require('../plates.json');
 
 const apiKey = process.env.PLATE_API_KEY;
 const minConfidence = Number(process.env.PLATE_MIN_CONFIDENCE || 90);
-const photoDir = path.resolve(__dirname, '..', process.env.PLATE_PHOTO_DIR || '..');
+const photoDir = path.resolve(__dirname, '..', process.env.PLATE_PHOTO_DIR || '../data');
 
 const toBase64 = (value) => Buffer.from(value).toString('base64');
 

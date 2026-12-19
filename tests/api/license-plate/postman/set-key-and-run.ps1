@@ -9,6 +9,9 @@ if ($key -match '[\s"'']|\.ps1') {
     return
 }
 
+if (-not (Test-Path $envPath)) {
+    Copy-Item (Join-Path $PSScriptRoot 'local.postman_environment.example.json') $envPath
+}
 $environment = Get-Content $envPath -Raw | ConvertFrom-Json
 ($environment.values | Where-Object key -eq 'apiKey').value = $key
 $environment | ConvertTo-Json -Depth 5 | Set-Content $envPath

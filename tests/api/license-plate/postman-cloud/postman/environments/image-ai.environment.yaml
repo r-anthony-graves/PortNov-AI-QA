@@ -1,7 +1,7 @@
 name: image-ai
 values:
   - key: apiKey
-    value: 'AIzaSyANriv7yszmw-sbe8YN1GAmZDE5WYDDq1k'
+    value: ''
     enabled: true
     type: secret
     description: API key sent as X-API-Key.

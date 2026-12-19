@@ -1,4 +1,4 @@
-from config import config
+from ai_qa.config import config
 
 
 def test_should_fill_out_and_verify_required_fields_on_quote_form(page):

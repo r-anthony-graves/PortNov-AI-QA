@@ -62,6 +62,6 @@ Likely cause: both photos are cropped tightly, so the characters are very large 
 
 ## How to run
 ```powershell
-& "D:\AI -QA\assignments\assignment3-license-plate\license-plate-tests\set-key-and-run.ps1"
+& "D:\AI -QA\tests\api\license-plate\postman\set-key-and-run.ps1"
 ```
 The script asks for the API key and saves it as plain text in `local.postman_environment.json`. Clear that value before sharing the folder.

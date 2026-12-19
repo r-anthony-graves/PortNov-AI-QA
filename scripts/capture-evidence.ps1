@@ -4,7 +4,7 @@
 #Requires -Version 7.0
 param(
     [string]$BaseUrl = 'https://platform-test.chatby.link',
-    [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'results')
+    [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'docs/evidence/chatby-link-api')
 )
 $ErrorActionPreference = 'Stop'
 if (-not $env:CHATBY_API_KEY) {

@@ -17,7 +17,7 @@ import re
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
-PHOTO_DIR = HERE.parent
+PHOTO_DIR = HERE.parent / "data"
 MIN_CONFIDENCE = 90
 
 # Border conversion: bordered copy -> original photo it is made from

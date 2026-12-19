@@ -1,58 +1,51 @@
-# AI-QA Project
+# AI-QA
 
-A comprehensive AI Quality Assurance project containing test automation frameworks, API testing collections, and documentation.
+QA automation and test documentation for the ChatBy.Link course project, in one repository.
 
-## Project Structure
+## Layout
 
-```
-ai-qa/
-├── README.md                    # This file
-├── generated/                   # Generated artifacts (license tests, reports)
-│   └── license_plate_tests.zip
-├── bbd-assignment/              # Python Playwright BDD test framework
-│   ├── bdd/
-│   │   ├── features/           # Gherkin feature files
-│   │   └── steps/              # Step definitions
-│   ├── config.py               # Configuration
-│   ├── conftest.py            # Pytest fixtures
-│   ├── pytest.ini              # Pytest settings
-│   ├── requirements.txt       # Python dependencies
-│   ├── record.py              # Playwright recorder script
-│   ├── run_bdd.bat            # Windows batch runner
-│   ├── setup.bat              # Setup script
-│   └── tests/
-│       ├── test_bdd.py
-│       ├── test_login_chatby.py
-│       ├── test_quote_form.py
-│       └── recorded_test.py
-├── course-materials/            # Course reference materials
-│   ├── Session1-AI-in-QA/
-│   └── Week4/
-│       └── chatby-link-api.postman_collection.json
-├── assignments/                 # Individual assignment folders
-│   └── assignment12_3-chatby-api/
-│       ├── AGENTS.md
-│       ├── test-cases.md
-│       ├── defects/
-│       │   └── DEF-*.md
-│       └── jira/
-│           └── xray_tests_FA-02-to-FA-06.csv
-├── xray-imports/                # Xray test execution exports
-├── ai_qa_docs/                  # Additional documentation
-└── test_not_sample.py          # Stray test file (to be reviewed)
+```text
+.
+├── docs/
+│   ├── product/            BRD, feature backlog, coverage matrix, specs/
+│   ├── test-plans/         test plans
+│   ├── test-cases/         manual and API test cases
+│   ├── defects/            defect reports
+│   ├── evidence/           run logs and results
+│   ├── course/             course sessions, week 4 material
+│   └── ui-framework.md     how the UI test framework works
+├── src/ai_qa/              shared code (settings; page objects go here)
+├── tests/
+│   ├── conftest.py         browser, context and page fixtures
+│   ├── ui/                 Playwright + pytest (BDD scenarios in ui/bdd/)
+│   └── api/
+│       ├── chatby-link/    Postman workspace for the ChatBy.Link Management API
+│       └── license-plate/  data/ (photos), postman/, postman-cloud/,
+│                           hoppscotch/, playwright-js/
+├── test-management/xray/   Xray and Jira import files
+├── scripts/                setup.bat, run_bdd.bat, record.py, capture-evidence.ps1
+├── AGENTS.md               rules for AI assistants working in this repo
+├── pytest.ini  requirements.txt  .env.example
+└── LICENSE
 ```
 
-## Quick Start
+## Run the UI tests
 
-### BDD Tests
-```bash
-cd bbd-assignment
-pip install -r requirements.txt
-python run_bdd.bat
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-### API Tests
-Use the Postman collection in `course-materials/Week4/chatby-link-api.postman_collection.json`
+`scripts\setup.bat` does the same in one step. See [docs/ui-framework.md](docs/ui-framework.md) for markers, settings and reports.
 
-## License
-MIT
+## Run the API tests
+
+- **ChatBy.Link API:** open `tests/api/chatby-link/` in Postman or run it with the Postman CLI. Test cases are in `docs/test-cases/chatby-link-api.md`, defects in `docs/defects/`, evidence in `docs/evidence/chatby-link-api/`, and `scripts/capture-evidence.ps1` regenerates it.
+- **License plate:** each folder under `tests/api/license-plate/` runs the same checks in a different tool. The photos are in `data/`. The Postman and Playwright folders each have a `set-key-and-run.ps1` that asks for your API key without echoing it.
+
+## Secrets
+
+API keys never go in Git. Local files that hold them (`.env`, `postman/local.postman_environment.json`, the generated Hoppscotch environment) are ignored. Copy `local.postman_environment.example.json` or `.env.example` to create your own.

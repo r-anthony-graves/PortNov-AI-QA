@@ -17,7 +17,7 @@ Set them in `.env` (start from `.env.example`). A variable already set in the sh
 | `PLATE_API_KEY` | API key, sent as `X-API-Key` | none, required |
 | `PLATE_BASE_URL` | service address | `https://image-ai.portnov.com` |
 | `PLATE_MIN_CONFIDENCE` | lowest passing confidence | `90` |
-| `PLATE_PHOTO_DIR` | folder with the photos | `..` |
+| `PLATE_PHOTO_DIR` | folder with the photos | `../data` |
 
 Each run also writes `PLATES` to `plates.env`: the number read from every photo, as JSON.
 It holds only the photos that run actually read, and is loaded again at the start of the next run.

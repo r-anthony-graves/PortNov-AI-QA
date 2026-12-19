@@ -243,7 +243,7 @@ This creates test data on the test site and deletes it at the end.
 | Action | Data | Expected result |
 |---|---|---|
 | Open the environment file and put the key between the quotes after `apiKey`'s `value:` | `postman/environments/chatby-link-test.environment.yaml` | — |
-| In PowerShell, go to the project folder | `Set-Location "D:\AI -QA\assignments\assignment12_3-chatby-api"` | — |
+| In PowerShell, go to the project folder | `Set-Location "D:\AI -QA\tests\api\chatby-link"` | — |
 | Run the collection | `postman collection run "postman\collections\chatby-link-api" -e "postman\environments\chatby-link-test.environment.yaml"` | Every check passes |
 
 Keep the key saved during testing. Take it out of the environment file (`value: ''`) only when testing is finished and the folder is to be shared or handed in.
