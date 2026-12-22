@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Generator
+from typing import Any, Callable, Generator
 
 import pytest
 from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
@@ -15,6 +16,7 @@ from ai_qa.config import config
 
 REPORTS_DIR = Path("test-reports")
 VIDEOS_DIR = REPORTS_DIR / "videos"
+DATA_DIR = Path(__file__).parent / "data"
 
 
 def _launch_args(browser_name: str) -> list[str]:
@@ -93,6 +95,16 @@ def page(context: BrowserContext) -> Generator[Page, None, None]:
     yield page
     if not page.is_closed():
         page.close()
+
+
+@pytest.fixture(scope="session")
+def load_test_data() -> Callable[[str], dict[str, Any]]:
+    """Load tests/data/<name>.json."""
+
+    def _load(name: str) -> dict[str, Any]:
+        return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+
+    return _load
 
 
 @pytest.fixture()

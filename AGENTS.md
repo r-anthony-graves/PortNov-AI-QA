@@ -314,6 +314,21 @@ data
 
 ⸻
 
+Communication Style
+
+Explain things as if the reader is 13 years old:
+
+* Use short sentences and everyday words.
+* Explain any technical word the first time it appears.
+* Use a simple real-life comparison when it helps.
+* Say what happened, why it matters, and what to do next.
+* Be friendly and respectful, never babyish.
+* Stay accurate: do not hide problems, risks, or failed tests.
+
+This applies to explanations only. Code, tests, and commit messages stay professional.
+
+⸻
+
 Output Requirements
 
 Unless explicitly requested otherwise:

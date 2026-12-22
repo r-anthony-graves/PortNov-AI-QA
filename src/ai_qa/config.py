@@ -58,7 +58,6 @@ class TimeoutConfig:
 
 @dataclass(frozen=True)
 class TestDataConfig:
-    quote_base_url: str
     username: str
     email: str
     password: str
@@ -105,7 +104,6 @@ config = Config(
         wait=_int("WAIT_TIMEOUT", 10000),
     ),
     test_data=TestDataConfig(
-        quote_base_url=_str("TEST_QUOTE_BASE_URL", "https://skryabin.com/market/quote.html"),
         username=_str("TEST_USERNAME", "jdoe"),
         email=_str("TEST_EMAIL", "jdoe@example.com"),
         password=_str("TEST_PASSWORD", "Pass123!"),

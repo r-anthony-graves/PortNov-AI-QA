@@ -1,0 +1,22 @@
+{
+  "url": "https://nop-qa.portnov.com/",
+  "navigation": {
+    "category": "Electronics",
+    "subcategory": "Camera",
+    "product": "Nikon D5500 DSLR"
+  },
+  "search": {
+    "term": "computer",
+    "expected_product": "Build your own computer"
+  },
+  "cart": {
+    "product": "HTC One M8 Android L 5.0 Lollipop",
+    "expected_items": [
+      {
+        "product": "HTC One M8 Android L 5.0 Lollipop",
+        "price": "$245.00",
+        "quantity": "1"
+      }
+    ]
+  }
+}

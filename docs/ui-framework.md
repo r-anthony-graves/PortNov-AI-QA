@@ -62,7 +62,6 @@ Important variables:
 - `SLOW_MO`: delay in milliseconds between Playwright actions
 - `VIEWPORT_WIDTH`, `VIEWPORT_HEIGHT`: browser viewport size
 - `GLOBAL_TIMEOUT`, `ACTION_TIMEOUT`, `NAVIGATION_TIMEOUT`, `EXPECT_TIMEOUT`, `WAIT_TIMEOUT`: timeouts in milliseconds
-- `TEST_QUOTE_BASE_URL`: URL for the classic pytest scaffold test
 
 ## VS Code Settings
 
@@ -168,15 +167,16 @@ Runtime artifacts are written to:
 ```text
 .
 ├── src/ai_qa/config.py           settings loaded from .env
+├── src/ai_qa/pages/              page objects
 ├── tests/
-│   ├── conftest.py               browser, context and page fixtures
+│   ├── conftest.py               browser, context, page and test data fixtures
+│   ├── data/                     test data (JSON)
 │   └── ui/
 │       ├── bdd/features/         Gherkin scenarios
 │       ├── bdd/steps/            step definitions
 │       ├── test_bdd.py
 │       ├── test_login_chatby.py
-│       ├── test_nop_product_navigation.py
-│       └── test_quote_form.py
+│       └── test_nop_product_navigation.py
 ├── scripts/                      setup.bat, run_bdd.bat, record.py
 ├── pytest.ini
 ├── requirements.txt
@@ -184,7 +184,5 @@ Runtime artifacts are written to:
 ```
 
 ## Notes
-
-The original repository contained an empty TypeScript Playwright quote-form test. In this Python version it remains as a lightweight scaffold that opens `TEST_QUOTE_BASE_URL` and verifies that the page loads with a title.
 
 The BDD scenario uses `https://nop-qa.portnov.com/`. It verifies featured products and prices, opens a product details page, checks availability, and searches for `computer`.
