@@ -314,6 +314,35 @@ data
 
 ⸻
 
+Folder Rules
+
+Put every new file in the folder for its type:
+
+* Page Objects: src/ai_qa/pages/<page>_page.py
+* Shared settings: src/ai_qa/config.py
+* pytest UI tests: tests/ui/test_<feature>.py
+* BDD scenarios: tests/ui/bdd/features/<feature>.feature
+* BDD steps: tests/ui/bdd/steps/ (reuse an existing step before adding one)
+* Test data: tests/data/<feature>.json
+* Shared fixtures: tests/conftest.py
+* API tests: tests/api/<service>/
+* Test plans: docs/test-plans/
+* Written test cases: docs/test-cases/
+* Defect reports: docs/defects/DEF-<number>-<short-name>.md
+* Saved test results: docs/evidence/
+* Xray and Jira import files: test-management/xray/
+* Helper scripts: scripts/
+
+Never:
+
+* Create files in the project root unless asked.
+* Commit generated output (test-reports/, test-results/, downloads/, temp/).
+* Put real logins or API keys anywhere except .env.
+
+If no folder fits, ask before creating a new one.
+
+⸻
+
 Communication Style
 
 Explain things as if the reader is 13 years old:

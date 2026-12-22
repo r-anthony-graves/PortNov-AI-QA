@@ -26,6 +26,19 @@ def _locator(page: Page, selector_type: str, selector: str):
     raise ValueError(f"Unsupported selector type: {selector_type}")
 
 
+def _resolve_setting(value: str) -> str:
+    """Replace a $CHATBY_* placeholder with its value from .env."""
+    settings = {
+        "$CHATBY_EMAIL": config.chatby.email,
+        "$CHATBY_PASSWORD": config.chatby.password,
+    }
+    if value not in settings:
+        return value
+    if not settings[value]:
+        pytest.fail(f"{value[1:]} is not set. Add it to .env (see .env.example).", pytrace=False)
+    return settings[value]
+
+
 def _to_mouse_button(button: str) -> str:
     if button not in {"left", "right", "middle"}:
         raise ValueError(f"Unsupported mouse button: {button}")
@@ -74,7 +87,7 @@ def hover_element(world: dict[str, Page], selector_type: str, selector: str):
 
 @when(parsers.parse('I fill element using {selector_type} "{selector}" with value "{value}"'))
 def fill_element(world: dict[str, Page], selector_type: str, selector: str, value: str):
-    _locator(_page(world), selector_type, selector).fill(value)
+    _locator(_page(world), selector_type, selector).fill(_resolve_setting(value))
 
 
 @when(parsers.parse('I type "{text}" into element using {selector_type} "{selector}"'))
@@ -494,20 +507,6 @@ def inner_html_contains(world: dict[str, Page], selector_type: str, selector: st
 @then(parsers.parse('I should see element using {selector_type} "{selector}" input value contains "{expected_value}"'))
 def input_value_contains(world: dict[str, Page], selector_type: str, selector: str, expected_value: str):
     assert expected_value in _locator(_page(world), selector_type, selector).input_value()
-
-
-@when("I enter the registered ChatBy email")
-def enter_chatby_email(world: dict[str, Page]):
-    if not config.chatby.email:
-        pytest.fail("CHATBY_EMAIL is not set. Add it to .env (see .env.example).", pytrace=False)
-    _page(world).locator("#Input_Email").fill(config.chatby.email)
-
-
-@when("I enter the registered ChatBy password")
-def enter_chatby_password(world: dict[str, Page]):
-    if not config.chatby.password:
-        pytest.fail("CHATBY_PASSWORD is not set. Add it to .env (see .env.example).", pytrace=False)
-    _page(world).locator("#Input_Password").fill(config.chatby.password)
 
 
 @then(parsers.parse('I should see local storage item "{key}" contains "{expected_value}"'))

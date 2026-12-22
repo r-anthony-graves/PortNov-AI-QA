@@ -1,0 +1,8 @@
+cloudResources:
+  collections:
+    ../postman/collections/license-plate-detect-text: 58968112-a86dad22-adf3-405c-8d43-ca37a8b855f2
+  environments:
+    ../postman/environments/image-ai.environment.yaml: 58968112-02fe1967-ae0a-4f18-baac-df475b5963e7
+workspace:
+  id: aa5c832b-6b72-4d1c-a64c-24eaeae21f01
+  name: license-plate-tests

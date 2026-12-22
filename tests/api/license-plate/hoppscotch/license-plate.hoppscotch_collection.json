@@ -1,0 +1,753 @@
+{
+  "info": {
+    "name": "License Plate - detect-text (Hoppscotch)",
+    "description": "One request per photo. Select the 'image-ai hoppscotch' environment, which holds apiKey, minConfidence and each photo's base64.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "kansas.png - expects 038ADQ2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: kansas.png. Its base64 is saved in the environment variable base64_kansas.",
+              "const photo = \"kansas.png\";",
+              "const expected = \"038ADQ2\";",
+              "const photoIndex = 0;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_kansas}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "newyork.png - expects 234CPA",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: newyork.png. Its base64 is saved in the environment variable base64_newyork.",
+              "const photo = \"newyork.png\";",
+              "const expected = \"234CPA\";",
+              "const photoIndex = 1;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_newyork}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "kansas copy.png - expects 038ADQ2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: kansas copy.png. Its base64 is saved in the environment variable base64_kansas_copy.",
+              "const photo = \"kansas copy.png\";",
+              "const expected = \"038ADQ2\";",
+              "const photoIndex = 2;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_kansas_copy}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "kansas copy 2.png - expects 038ADQ2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: kansas copy 2.png. Its base64 is saved in the environment variable base64_kansas_copy_2.",
+              "const photo = \"kansas copy 2.png\";",
+              "const expected = \"038ADQ2\";",
+              "const photoIndex = 3;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_kansas_copy_2}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "california-border.png - expects 9JRI205",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: california-border.png. Its base64 is saved in the environment variable base64_california_border.",
+              "const photo = \"california-border.png\";",
+              "const expected = \"9JRI205\";",
+              "const photoIndex = 4;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_california_border}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pennsylvania-border.png - expects ABC1234",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Photo: pennsylvania-border.png. Its base64 is saved in the environment variable base64_pennsylvania_border.",
+              "const photo = \"pennsylvania-border.png\";",
+              "const expected = \"ABC1234\";",
+              "const photoIndex = 5;",
+              "const minConfidence = Number(pm.environment.get('minConfidence') || 90);",
+              "",
+              "pm.test(`${photo}: status is 200`, () => pm.response.to.have.status(200));",
+              "",
+              "// Accept PascalCase or camelCase property names.",
+              "const pick = (obj, name) => {",
+              "    const key = Object.keys(obj || {}).find(k => k.toLowerCase() === name.toLowerCase());",
+              "    return key ? obj[key] : undefined;",
+              "};",
+              "let detections = [];",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    detections = Array.isArray(body) ? body : (pick(body, 'textDetections') || []);",
+              "}",
+              "const typeOf = d => {",
+              "    const t = pick(d, 'type');",
+              "    return String(t && typeof t === 'object' ? pick(t, 'value') : t).toUpperCase();",
+              "};",
+              "// Only spaces, dashes and dots are ignored. Characters such as I/1 or O/0 must match.",
+              "const clean = s => String(s).toUpperCase().replace(/[\\s\\-.\u00b7\u2022]/g, '');",
+              "",
+              "const lines = detections.filter(d => typeOf(d) === 'LINE');",
+              "const words = detections.filter(d => typeOf(d) === 'WORD');",
+              "const seen = lines.map(d => `${pick(d, 'detectedText')} (${Number(pick(d, 'confidence')).toFixed(2)})`).join(' | ');",
+              "",
+              "// Read the plate number without using the expected value: the plate characters are the tallest text.",
+              "// Take the tallest line, then drop any word in it that is much smaller than its tallest word.",
+              "const height = d => Number(pick(pick(pick(d, 'geometry'), 'boundingBox'), 'height')) || 0;",
+              "const plateLine = [...lines].sort((a, b) => height(b) - height(a))[0];",
+              "const inLine = plateLine ? words.filter(w => pick(w, 'parentId') === pick(plateLine, 'id')) : [];",
+              "const tallest = Math.max(0, ...inLine.map(height));",
+              "const plateWords = inLine.filter(w => height(w) >= 0.75 * tallest);",
+              "const plateNumber = clean(plateWords.map(w => pick(w, 'detectedText')).join(''));",
+              "const confidence = plateWords.length ? Math.min(...plateWords.map(w => Number(pick(w, 'confidence')))) : 0;",
+              "",
+              "console.log(`${photo} | PLATE NUMBER READ: ${plateNumber || 'nothing'} | expected ${expected} | confidence ${confidence.toFixed(2)} | lines: ${seen}`);",
+              "",
+              "// Save the number read and its confidence level in environment variables (photo -> value).",
+              "const readJson = name => { try { return JSON.parse(pm.environment.get(name) || '{}'); } catch (e) { return {}; } };",
+              "const plates = photoIndex === 0 ? {} : readJson('plates');",
+              "plates[photo] = plateNumber;",
+              "pm.environment.set('plates', JSON.stringify(plates));",
+              "const confidences = photoIndex === 0 ? {} : readJson('confidences');",
+              "confidences[photo] = Number(confidence.toFixed(2));",
+              "pm.environment.set('confidences', JSON.stringify(confidences));",
+              "pm.environment.set('lastConfidence', confidence.toFixed(2));",
+              "",
+              "// Both numbers are converted to base64 before they are compared (plain JavaScript, no library).",
+              "const toBase64 = text => {",
+              "    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';",
+              "    let out = '';",
+              "    for (let i = 0; i < text.length; i += 3) {",
+              "        const a = text.charCodeAt(i);",
+              "        const hasB = i + 1 < text.length;",
+              "        const hasC = i + 2 < text.length;",
+              "        const b = hasB ? text.charCodeAt(i + 1) : 0;",
+              "        const c = hasC ? text.charCodeAt(i + 2) : 0;",
+              "        const n = (a << 16) | (b << 8) | c;",
+              "        out += chars[(n >> 18) & 63] + chars[(n >> 12) & 63] + (hasB ? chars[(n >> 6) & 63] : '=') + (hasC ? chars[n & 63] : '=');",
+              "    }",
+              "    return out;",
+              "};",
+              "const actualBase64 = toBase64(plateNumber);",
+              "const expectedBase64 = toBase64(expected);",
+              "console.log(`${photo} | base64 read ${actualBase64 || '(empty)'} | expected ${expectedBase64}`);",
+              "",
+              "pm.test(`${photo}: read plate number ${plateNumber || 'nothing'}, expected ${expected}`, () => {",
+              "    pm.expect(actualBase64).to.equal(expectedBase64);",
+              "});",
+              "",
+              "pm.test(`${photo}: confidence level ${confidence.toFixed(2)} is at least ${minConfidence}`, () => {",
+              "    pm.expect(plateNumber).to.equal(expected);",
+              "    pm.expect(confidence).to.be.at.least(minConfidence);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"base64Image\": \"{{base64_pennsylvania_border}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/Image/detect-text",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Image",
+            "detect-text"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -121,5 +122,7 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[object]):
         if page and not page.is_closed():
             screenshots_dir = REPORTS_DIR / "screenshots"
             screenshots_dir.mkdir(parents=True, exist_ok=True)
-            screenshot = screenshots_dir / f"{item.name}.png"
+            # Scenario Outline names can hold characters Windows forbids in file names.
+            safe_name = re.sub(r"[^\w.-]+", "_", item.name)[:120]
+            screenshot = screenshots_dir / f"{safe_name}.png"
             page.screenshot(path=str(screenshot), full_page=True)
