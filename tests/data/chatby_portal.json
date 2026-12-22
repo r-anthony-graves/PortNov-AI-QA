@@ -1,0 +1,25 @@
+{
+  "existing_template_title": "QA Postman template",
+  "test_item_prefix": "QA BDD",
+  "profiles": {
+    "Anna": {
+      "First Name": "Anna",
+      "Last Name": "Smith",
+      "Business Name": "Smith Consulting LLC",
+      "Mailing Street": "123 Main St",
+      "Mailing City": "Austin",
+      "Mailing State": "TX",
+      "Mailing ZIP": "78701",
+      "Mailing Country": "United States"
+    },
+    "Anna's billing address": {
+      "Billing Street": "500 Market St",
+      "Billing City": "San Francisco",
+      "Billing State": "CA",
+      "Billing ZIP": "94105-1234",
+      "Billing Country": "United States"
+    }
+  },
+  "quick_setup_first_message": "In this wizard, you can quickly configure a Chat Template and explore what the system can do. Please describe the purpose of the chat, or choose one of the ready-made templates below.",
+  "unsafe_markdown": "# Heading\n\n<script>alert(1)</script>\n\n<img src=x onerror=alert(2)>\n\n[click](javascript:alert(3))\n\n<iframe src=\"https://example.com\"></iframe>"
+}
