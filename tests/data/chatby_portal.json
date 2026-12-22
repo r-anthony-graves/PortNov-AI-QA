@@ -1,6 +1,7 @@
 {
   "existing_template_title": "QA Postman template",
   "test_item_prefix": "QA BDD",
+  "kept_link_name": "QA BDD send",
   "profiles": {
     "Anna": {
       "First Name": "Anna",

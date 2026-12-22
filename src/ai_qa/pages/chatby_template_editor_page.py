@@ -26,6 +26,7 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
         self._delete = page.locator("[data-confirm-form=delete-chat-template-form]")
         self._errors = page.locator("#chat-template-editor-form .text-danger")
         self._tabs = page.locator(".nav-tabs a")
+        self._branding = page.locator("#branding-tab")
         self._system_templates = page.locator("#SystemPromptTemplateSelector")
         self._save_prompt = page.locator("[data-save-current-prompt]")
         self._load_prompt = page.locator("[data-load-user-prompt-template]")
@@ -91,6 +92,18 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
         self.choose_initiator(saved["initiator"])
         self.write_prompt(saved["prompt"])
         self.save()
+
+    # Branding
+
+    def open_branding(self) -> None:
+        self._tabs.filter(has_text="Branding").click()
+        self._branding.wait_for()
+
+    def branding_text(self) -> str:
+        return " ".join(self._branding.inner_text().split())
+
+    def enabled_branding_controls(self) -> int:
+        return self._branding.locator("input:not([type=hidden]):enabled, button:enabled").count()
 
     # System prompt editor
 

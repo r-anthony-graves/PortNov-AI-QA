@@ -34,6 +34,7 @@ class ChatbyLinksPage(ChatbyPortalPage):
         self._open_menu_items = page.locator(".actions-menu-button-item:visible")
         self._qr = page.locator("#chat-link-qr-modal")
         self._edit_form = page.locator(".modal.show")
+        self._created_names: set[str] = set()
 
     def open(self) -> None:
         self.open_path(self._tab_path)
@@ -48,6 +49,7 @@ class ChatbyLinksPage(ChatbyPortalPage):
         return self._usage_mode.locator("option:checked").inner_text().strip()
 
     def create(self, name: str, mode: str = "Reusable", limit: str = "", password: str = "") -> None:
+        self._created_names.add(name)
         self._display_name.fill(name)
         self._usage_mode.select_option(label=mode)
         if limit:
@@ -65,8 +67,13 @@ class ChatbyLinksPage(ChatbyPortalPage):
     def names(self) -> list[str]:
         return [text.strip() for text in self._rows.locator("strong").all_inner_texts()]
 
+    def created_names(self) -> list[str]:
+        """Return the listed links that this page object created; other tests may run at the same time."""
+        return [name for name in self.names() if name in self._created_names]
+
     def _row(self, name: str) -> Locator:
-        return self._rows.filter(has=self._page.get_by_text(name, exact=True))
+        """Return the newest link with this name."""
+        return self._rows.filter(has=self._page.get_by_text(name, exact=True)).first
 
     def link(self, name: str) -> ChatLinkRow:
         row = self._row(name)

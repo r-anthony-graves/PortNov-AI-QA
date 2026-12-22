@@ -58,9 +58,16 @@ def links_page(
     links.open()
     yield links
     links.open()
-    for name in links.names():
-        if name.startswith(portal_data["test_item_prefix"]):
-            links.delete(name)
+    # ChatBy refuses to delete a link after a failed send, so one such link is kept and reused.
+    for name in _created_links(links, portal_data):
+        links.delete(name)
+    links.open()
+    if left := _created_links(links, portal_data):
+        raise RuntimeError(f"These test links could not be deleted: {left}")
+
+
+def _created_links(links: ChatbyLinksPage, portal_data: dict[str, Any]) -> list[str]:
+    return [name for name in links.created_names() if name != portal_data["kept_link_name"]]
 
 
 @pytest.fixture()
@@ -357,6 +364,12 @@ def create_link(links_page: ChatbyLinksPage, name: str) -> None:
     links_page.create(name)
 
 
+@given("the kept test link exists")
+def kept_link(links_page: ChatbyLinksPage, portal_data: dict[str, Any]) -> None:
+    if portal_data["kept_link_name"] not in links_page.names():
+        links_page.create(portal_data["kept_link_name"])
+
+
 @given(parsers.parse('I create a "{mode}" chat link "{name}"'))
 def create_link_with_mode(links_page: ChatbyLinksPage, mode: str, name: str) -> None:
     links_page.create(name, mode=mode)
@@ -403,7 +416,7 @@ def links_tab_hides(links_page: ChatbyLinksPage, text: str) -> None:
 
 @then(parsers.parse("the {count:d} new chat links have different random codes of {length:d} letters and digits"))
 def random_codes(links_page: ChatbyLinksPage, portal_data: dict[str, Any], count: int, length: int) -> None:
-    names = [name for name in links_page.names() if name.startswith(portal_data["test_item_prefix"])]
+    names = [name for name in links_page.created_names() if name.startswith(portal_data["test_item_prefix"])]
     codes = {links_page.link(name).url.rsplit("/", 1)[1] for name in names}
     assert len(codes) == len(names) == count
     assert all(len(code) == length and code.isascii() and code.isalnum() for code in codes)
