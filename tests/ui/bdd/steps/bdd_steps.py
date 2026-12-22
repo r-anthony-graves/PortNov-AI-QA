@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import pytest
 from playwright.sync_api import Page, expect
 from pytest_bdd import given, parsers, then, when
 
@@ -522,6 +523,20 @@ def product_details_for(world: dict[str, Page], product_name: str):
 @then(parsers.parse('I should see product detail price "{expected_price}"'))
 def product_detail_price(world: dict[str, Page], expected_price: str):
     expect(_page(world).locator(".product-price")).to_have_text(expected_price, timeout=config.timeouts.expect)
+
+
+@when("I enter the registered ChatBy email")
+def enter_chatby_email(world: dict[str, Page]):
+    if not config.chatby.email:
+        pytest.fail("CHATBY_EMAIL is not set. Add it to .env (see .env.example).", pytrace=False)
+    _page(world).locator("#Input_Email").fill(config.chatby.email)
+
+
+@when("I enter the registered ChatBy password")
+def enter_chatby_password(world: dict[str, Page]):
+    if not config.chatby.password:
+        pytest.fail("CHATBY_PASSWORD is not set. Add it to .env (see .env.example).", pytrace=False)
+    _page(world).locator("#Input_Password").fill(config.chatby.password)
 
 
 @given("I open the nopCommerce demo store")

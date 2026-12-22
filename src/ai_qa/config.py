@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from dotenv import load_dotenv
 
@@ -67,6 +67,12 @@ class TestDataConfig:
 
 
 @dataclass(frozen=True)
+class ChatbyConfig:
+    email: str
+    password: str = field(repr=False)
+
+
+@dataclass(frozen=True)
 class OtherConfig:
     debug: bool
     ci: bool
@@ -77,6 +83,7 @@ class Config:
     browser: BrowserConfig
     timeouts: TimeoutConfig
     test_data: TestDataConfig
+    chatby: ChatbyConfig
     other: OtherConfig
 
 
@@ -104,6 +111,11 @@ config = Config(
         password=_str("TEST_PASSWORD", "Pass123!"),
         first_name=_str("TEST_FIRST_NAME", "John"),
         last_name=_str("TEST_LAST_NAME", "Doe"),
+    ),
+    chatby=ChatbyConfig(
+        email=_str("CHATBY_EMAIL"),
+        # Read raw: _str would cut a password at '#'.
+        password=os.getenv("CHATBY_PASSWORD", ""),
     ),
     other=OtherConfig(
         debug=_bool("DEBUG", False),
