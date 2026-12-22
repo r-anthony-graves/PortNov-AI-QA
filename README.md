@@ -19,9 +19,7 @@ QA automation and test documentation for the ChatBy.Link course project, in one 
 │   ├── conftest.py         browser, context and page fixtures
 │   ├── ui/                 Playwright + pytest (BDD scenarios in ui/bdd/)
 │   └── api/
-│       ├── chatby-link/    Postman workspace for the ChatBy.Link Management API
-│       └── license-plate/  data/ (photos), postman/, postman-cloud/,
-│                           hoppscotch/, playwright-js/
+│       └── chatby-link/    Postman workspace for the ChatBy.Link Management API
 ├── test-management/xray/   Xray and Jira import files
 ├── scripts/                setup.bat, run_bdd.bat, record.py, capture-evidence.ps1
 ├── AGENTS.md               rules for AI assistants working in this repo
@@ -44,8 +42,7 @@ Copy-Item .env.example .env
 ## Run the API tests
 
 - **ChatBy.Link API:** open `tests/api/chatby-link/` in Postman or run it with the Postman CLI. Test cases are in `docs/test-cases/chatby-link-api.md`, defects in `docs/defects/`, evidence in `docs/evidence/chatby-link-api/`, and `scripts/capture-evidence.ps1` regenerates it.
-- **License plate:** each folder under `tests/api/license-plate/` runs the same checks in a different tool. The photos are in `data/`. The Postman and Playwright folders each have a `set-key-and-run.ps1` that asks for your API key without echoing it.
 
 ## Secrets
 
-API keys never go in Git. Local files that hold them (`.env`, `postman/local.postman_environment.json`, the generated Hoppscotch environment) are ignored. Copy `local.postman_environment.example.json` or `.env.example` to create your own.
+API keys never go in Git. Local files that hold them (`.env`, `local.postman_environment.json`) are ignored. Copy `.env.example` to `.env` to create your own.

@@ -7,7 +7,7 @@
       "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "scripts/record.py",
-        "https://nop-qa.portnov.com/",
+        "https://platform-test.chatby.link/",
         "--output",
         "tests/ui/recorded_test.py"
       ],

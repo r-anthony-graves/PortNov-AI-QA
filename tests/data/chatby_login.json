@@ -1,0 +1,10 @@
+{
+  "url": "https://platform-test.chatby.link/",
+  "dashboard_title": "Dashboard",
+  "login_title": "Portal - Log in",
+  "unregistered_user": {
+    "email": "not-registered@example.com",
+    "password": "Wrong.Pass123!"
+  },
+  "invalid_login_error": "Invalid login attempt."
+}

@@ -101,25 +101,19 @@ pytest
 Run only BDD tests:
 
 ```bash
-pytest -m bdd
-```
-
-Run the nopCommerce demo BDD scenario:
-
-```bash
-pytest -m bdd1
+pytest -m login_chatby
 ```
 
 Run a single test file:
 
 ```bash
-pytest tests/ui/test_bdd.py
+pytest tests/ui/test_chatby_login_page.py
 ```
 
 Run tests by name:
 
 ```bash
-pytest -k "Featured"
+pytest -k "unregistered"
 ```
 
 ## Recording Tests
@@ -132,12 +126,12 @@ Use Python Playwright codegen instead:
 python scripts/record.py
 ```
 
-By default this opens `https://nop-qa.portnov.com/` and saves generated pytest code to `tests/ui/recorded_test.py`.
+By default this opens `https://platform-test.chatby.link/` and saves generated pytest code to `tests/ui/recorded_test.py`.
 
 You can also run codegen directly:
 
 ```bash
-python -m playwright codegen --target python-pytest --output tests/ui/recorded_test.py https://nop-qa.portnov.com/
+python -m playwright codegen --target python-pytest --output tests/ui/recorded_test.py https://platform-test.chatby.link/
 ```
 
 In VS Code, run the task `Record Python Playwright test` from `Terminal -> Run Task`.
@@ -174,9 +168,8 @@ Runtime artifacts are written to:
 │   └── ui/
 │       ├── bdd/features/         Gherkin scenarios
 │       ├── bdd/steps/            step definitions
-│       ├── test_bdd.py
-│       ├── test_login_chatby.py
-│       └── test_nop_product_navigation.py
+│       ├── test_chatby_login_page.py
+│       └── test_login_chatby.py
 ├── scripts/                      setup.bat, run_bdd.bat, record.py
 ├── pytest.ini
 ├── requirements.txt
@@ -185,4 +178,4 @@ Runtime artifacts are written to:
 
 ## Notes
 
-The BDD scenario uses `https://nop-qa.portnov.com/`. It verifies featured products and prices, opens a product details page, checks availability, and searches for `computer`.
+All UI tests use `https://platform-test.chatby.link/` and need `CHATBY_EMAIL` and `CHATBY_PASSWORD` in `.env`.

@@ -26,10 +26,6 @@ def _locator(page: Page, selector_type: str, selector: str):
     raise ValueError(f"Unsupported selector type: {selector_type}")
 
 
-def _product_card(page: Page, product_name: str):
-    return page.locator(".product-item").filter(has_text=product_name).first
-
-
 def _to_mouse_button(button: str) -> str:
     if button not in {"left", "right", "middle"}:
         raise ValueError(f"Unsupported mouse button: {button}")
@@ -500,31 +496,6 @@ def input_value_contains(world: dict[str, Page], selector_type: str, selector: s
     assert expected_value in _locator(_page(world), selector_type, selector).input_value()
 
 
-@then(parsers.parse('I should see product "{product_name}" with price "{expected_price}"'))
-def product_with_price(world: dict[str, Page], product_name: str, expected_price: str):
-    card = _product_card(_page(world), product_name)
-    expect(card).to_be_visible(timeout=WAIT_TIMEOUT)
-    expect(card.locator(".product-title")).to_contain_text(product_name, timeout=config.timeouts.expect)
-    expect(card.locator(".price.actual-price")).to_have_text(expected_price, timeout=config.timeouts.expect)
-
-
-@when(parsers.parse('I open product "{product_name}"'))
-def open_product(world: dict[str, Page], product_name: str):
-    card = _product_card(_page(world), product_name)
-    expect(card).to_be_visible(timeout=WAIT_TIMEOUT)
-    card.locator(".product-title a").click()
-
-
-@then(parsers.parse('I should see product details for "{product_name}"'))
-def product_details_for(world: dict[str, Page], product_name: str):
-    expect(_page(world).locator(".product-name")).to_have_text(product_name, timeout=config.timeouts.expect)
-
-
-@then(parsers.parse('I should see product detail price "{expected_price}"'))
-def product_detail_price(world: dict[str, Page], expected_price: str):
-    expect(_page(world).locator(".product-price")).to_have_text(expected_price, timeout=config.timeouts.expect)
-
-
 @when("I enter the registered ChatBy email")
 def enter_chatby_email(world: dict[str, Page]):
     if not config.chatby.email:
@@ -537,73 +508,6 @@ def enter_chatby_password(world: dict[str, Page]):
     if not config.chatby.password:
         pytest.fail("CHATBY_PASSWORD is not set. Add it to .env (see .env.example).", pytrace=False)
     _page(world).locator("#Input_Password").fill(config.chatby.password)
-
-
-@given("I open the nopCommerce demo store")
-def open_nopcommerce_demo_store(world: dict[str, Page]):
-    _page(world).goto("https://nop-qa.portnov.com/")
-
-
-@then("the nopCommerce home page is displayed")
-def nopcommerce_home_page_is_displayed(world: dict[str, Page]):
-    page = _page(world)
-    expect(page).to_have_title(re.compile(".*Your store.*"), timeout=config.timeouts.expect)
-    expect(page.locator(".topic-block-title")).to_contain_text("Welcome to our store", timeout=config.timeouts.expect)
-
-
-@then("the featured products list has four items")
-def featured_products_list_has_four_items(world: dict[str, Page]):
-    expect(_page(world).locator(".product-item")).to_have_count(4, timeout=config.timeouts.expect)
-
-
-@then("the featured products show the expected demo prices")
-def featured_products_show_expected_demo_prices(world: dict[str, Page]):
-    expected_products = {
-        "Build your own computer": "$1,200.00",
-        "Apple MacBook Pro 13-inch": "$1,800.00",
-        "HTC One M8 Android L 5.0 Lollipop": "$245.00",
-        "$25 Virtual Gift Card": "$25.00",
-    }
-    for product_name, expected_price in expected_products.items():
-        product_with_price(world, product_name, expected_price)
-
-
-@when("I open the Apple MacBook product page")
-def open_apple_macbook_product_page(world: dict[str, Page]):
-    open_product(world, "Apple MacBook Pro 13-inch")
-
-
-@then("the Apple MacBook product details are displayed")
-def apple_macbook_product_details_are_displayed(world: dict[str, Page]):
-    page = _page(world)
-    expect(page).to_have_title(re.compile(".*Apple MacBook Pro 13-inch.*"), timeout=config.timeouts.expect)
-    product_details_for(world, "Apple MacBook Pro 13-inch")
-
-
-@then("the Apple MacBook price and availability are correct")
-def apple_macbook_price_and_availability_are_correct(world: dict[str, Page]):
-    product_detail_price(world, "$1,800.00")
-    expect(_page(world).locator(".availability")).to_contain_text("In stock", timeout=config.timeouts.expect)
-
-
-@when("I search the store for computer")
-def search_store_for_computer(world: dict[str, Page]):
-    page = _page(world)
-    page.goto("https://nop-qa.portnov.com/")
-    page.locator("#small-searchterms").fill("computer")
-    page.keyboard.press("Enter")
-
-
-@then("the computer search results are displayed")
-def computer_search_results_are_displayed(world: dict[str, Page]):
-    page = _page(world)
-    expect(page).to_have_url(re.compile(".*search.*"), timeout=config.timeouts.expect)
-    expect(page.locator(".product-item").first).to_be_visible(timeout=WAIT_TIMEOUT)
-
-
-@then("the search results include Build your own computer with the expected price")
-def search_results_include_build_your_own_computer(world: dict[str, Page]):
-    product_with_price(world, "Build your own computer", "$1,200.00")
 
 
 @then(parsers.parse('I should see local storage item "{key}" contains "{expected_value}"'))

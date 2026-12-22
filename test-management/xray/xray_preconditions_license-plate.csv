@@ -1,8 +1,0 @@
-Issue Type;Project Key;Summary;Description;Pre-Condition Type;Conditions;Priority;Labels
-Pre-Condition;AIQO26;LP-PC-01 - Valid API key and base64 test photos are available;Used by the license plate detect-text test cases that send an authorised request (LP-TC-01 to LP-TC-13 and LP-TC-15 to LP-TC-22).;Manual;"1. Base URL is https://image-ai.portnov.com.
-2. A valid API key is stored as {{apiKey}} in the API client (Postman or Hoppscotch) and is sent in the X-API-Key header. API key value: <your API key>
-3. The test photos are available (D:\AI -QA\tests\api\license-plate\data).
-4. Each photo is converted to base64, without a data: prefix, before it is sent as base64Image.";High;license-plate,detect-text,api,precondition
-Pre-Condition;AIQO26;LP-PC-02 - Base64 test photo is available and no API key is configured;Used by LP-TC-14 (request without an API key is rejected).;Manual;"1. Base URL is https://image-ai.portnov.com.
-2. kansas.png is converted to base64, without a data: prefix.
-3. The API client has no X-API-Key header and no apiKey value set for this request.";High;license-plate,detect-text,api,precondition
