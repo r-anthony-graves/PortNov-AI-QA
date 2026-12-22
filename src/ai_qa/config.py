@@ -72,6 +72,12 @@ class ChatbyConfig:
 
 
 @dataclass(frozen=True)
+class ImageAiConfig:
+    base_url: str
+    api_key: str = field(repr=False)
+
+
+@dataclass(frozen=True)
 class OtherConfig:
     debug: bool
     ci: bool
@@ -83,6 +89,7 @@ class Config:
     timeouts: TimeoutConfig
     test_data: TestDataConfig
     chatby: ChatbyConfig
+    image_ai: ImageAiConfig
     other: OtherConfig
 
 
@@ -114,6 +121,10 @@ config = Config(
         email=_str("CHATBY_EMAIL"),
         # Read raw: _str would cut a password at '#'.
         password=os.getenv("CHATBY_PASSWORD", ""),
+    ),
+    image_ai=ImageAiConfig(
+        base_url=_str("IMAGE_AI_BASE_URL", "https://image-ai.portnov.com"),
+        api_key=os.getenv("IMAGE_AI_API_KEY", "").strip(),
     ),
     other=OtherConfig(
         debug=_bool("DEBUG", False),

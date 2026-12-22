@@ -31,6 +31,9 @@ screenshot.png
 fullpage.png
 element.png
 
+# Photos of real people used by the face tests
+tests/data/image_ai_faces/
+
 # Personal documents
 docs/course/**/*_encrypted_.pdf
 

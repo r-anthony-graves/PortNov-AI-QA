@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Callable, Generator
 
 import pytest
-from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 
 from ai_qa.config import config
 
@@ -54,21 +54,26 @@ def global_setup_and_teardown() -> Generator[None, None, None]:
 
 
 @pytest.fixture(scope="session")
-def browser() -> Generator[Browser, None, None]:
+def playwright() -> Generator[Playwright, None, None]:
     with sync_playwright() as playwright:
-        browser_name = config.browser.name
-        if browser_name not in {"chromium", "firefox", "webkit"}:
-            browser_name = "chromium"
+        yield playwright
 
-        browser_type = getattr(playwright, browser_name)
-        browser = browser_type.launch(
-            headless=config.browser.headless,
-            slow_mo=config.browser.slow_mo,
-            args=_launch_args(browser_name),
-            ignore_default_args=["--disable-extensions"],
-        )
-        yield browser
-        browser.close()
+
+@pytest.fixture(scope="session")
+def browser(playwright: Playwright) -> Generator[Browser, None, None]:
+    browser_name = config.browser.name
+    if browser_name not in {"chromium", "firefox", "webkit"}:
+        browser_name = "chromium"
+
+    browser_type = getattr(playwright, browser_name)
+    browser = browser_type.launch(
+        headless=config.browser.headless,
+        slow_mo=config.browser.slow_mo,
+        args=_launch_args(browser_name),
+        ignore_default_args=["--disable-extensions"],
+    )
+    yield browser
+    browser.close()
 
 
 @pytest.fixture()

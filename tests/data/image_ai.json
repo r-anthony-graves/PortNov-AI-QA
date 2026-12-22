@@ -1,0 +1,23 @@
+{
+  "missing_key_message": "API Key was not provided.",
+  "invalid_key": "invalid-key-123",
+  "invalid_key_message": "Unauthorized client.",
+  "photo_without_faces": "tests/api/license-plate/data/kansas.png",
+  "labels": {
+    "photo": "tests/api/license-plate/data/kansas.png",
+    "max_labels": 5,
+    "min_confidence": 70,
+    "expected_label": "License Plate"
+  },
+  "faces": {
+    "folder": "tests/data/image_ai_faces",
+    "person": "person.jpg",
+    "other_person": "other-person.jpg",
+    "min_similarity": 90
+  },
+  "speech": {
+    "text": "The weather is sunny today",
+    "voice": "Joanna",
+    "expected_words": ["weather", "sunny", "today"]
+  }
+}
