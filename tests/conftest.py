@@ -118,6 +118,23 @@ def world(page: Page) -> dict[str, Page]:
     return {"page": page}
 
 
+def pytest_bdd_apply_tag(tag: str, function: Callable[..., object]) -> bool | None:
+    # @TEST_AIQO26-1114 links a scenario to its Jira test. It is not a pytest marker.
+    return True if tag.startswith("TEST_") else None
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Expect @known_defect and @to_confirm scenarios to fail, and report it when they stop failing."""
+    reasons = {
+        "known_defect": "Known defect in the API",
+        "to_confirm": "The expected result is not documented and must be confirmed",
+    }
+    for item in items:
+        for name, reason in reasons.items():
+            if item.get_closest_marker(name):
+                item.add_marker(pytest.mark.xfail(reason=reason, raises=AssertionError, strict=True))
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[object]):
     outcome = yield

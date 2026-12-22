@@ -45,6 +45,7 @@ Copy-Item .env.example .env
 ## Run the API tests
 
 - **ChatBy.Link API:** open `tests/api/chatby-link/` in Postman or run it with the Postman CLI. Test cases are in `docs/test-cases/chatby-link-api.md`, defects in `docs/defects/`, evidence in `docs/evidence/chatby-link-api/`, and `scripts/capture-evidence.ps1` regenerates it.
+- **BDD scenarios for the API test cases in Jira:** `.\.venv\Scripts\python.exe -m pytest tests/ui/test_image_ai_api.py tests/ui/test_license_plate_api.py tests/ui/test_chatby_api.py`. The feature files are in `tests/ui/bdd/features/` and each `@TEST_AIQO26-…` tag is the Jira test number. `@known_defect` scenarios are expected to fail; the run fails when one starts passing, so the tag can be removed. ChatBy.Link scenarios need `CHATBY_API_KEY` in `.env`.
 - **Image and speech AI:** set `IMAGE_AI_API_KEY` in `.env`, then run `.\.venv\Scripts\python.exe -m pytest tests/api/image-ai`. Tests that need the key are skipped without it. The face tests also need `person.jpg` and `other-person.jpg` in `tests/data/image_ai_faces/`, which Git ignores.
 - **License plate:** each folder under `tests/api/license-plate/` runs the same checks in a different tool. The photos are in `data/`. The Postman and Playwright folders each have a `set-key-and-run.ps1` that asks for your API key without echoing it.
 

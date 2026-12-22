@@ -78,6 +78,12 @@ class ImageAiConfig:
 
 
 @dataclass(frozen=True)
+class ChatbyApiConfig:
+    base_url: str
+    api_key: str = field(repr=False)
+
+
+@dataclass(frozen=True)
 class OtherConfig:
     debug: bool
     ci: bool
@@ -90,6 +96,7 @@ class Config:
     test_data: TestDataConfig
     chatby: ChatbyConfig
     image_ai: ImageAiConfig
+    chatby_api: ChatbyApiConfig
     other: OtherConfig
 
 
@@ -125,6 +132,10 @@ config = Config(
     image_ai=ImageAiConfig(
         base_url=_str("IMAGE_AI_BASE_URL", "https://image-ai.portnov.com"),
         api_key=os.getenv("IMAGE_AI_API_KEY", "").strip(),
+    ),
+    chatby_api=ChatbyApiConfig(
+        base_url=_str("CHATBY_API_BASE_URL", "https://platform-test.chatby.link"),
+        api_key=os.getenv("CHATBY_API_KEY", "").strip(),
     ),
     other=OtherConfig(
         debug=_bool("DEBUG", False),
