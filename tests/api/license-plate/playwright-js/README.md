@@ -35,7 +35,8 @@ npm run report
 Clear the key from `.env`, and leave out `test-results/` and `playwright-report/`, before sharing the folder.
 
 ## Test data
-Add photos in `plates.json`. The two `-border` images are altered copies used to diagnose
-the California and Pennsylvania failures; their passing does not fix those failures.
+Add photos in `plates.json`. The original `california.jpg` and `pennsylvania.png` are not
+checked, because the API does not read them correctly. Only copies with a blank border are checked,
+so a passing run does not mean that the originals are read correctly.
 The test makes them from the original photo while it runs (`borderOf` in `plates.json`,
 `lib/addBorder.js`), so no bordered image files are needed.
