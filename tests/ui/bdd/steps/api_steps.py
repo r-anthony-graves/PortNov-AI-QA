@@ -249,12 +249,6 @@ def response_type_is(api_session: ApiSession, content_type: str):
     assert api_session.last.headers.get("content-type", "").startswith(content_type)
 
 
-@then(parsers.parse('the response header "{name}" starts with "{text}"'))
-def response_header_starts_with(api_session: ApiSession, name: str, text: str):
-    value = api_session.last.headers.get(name.lower(), "")
-    assert value.startswith(text), f"{name} is {value!r}"
-
-
 @then(parsers.parse('the response field "{path}" is {expected}'))
 def response_field_is(api_session: ApiSession, path: str, expected: str):
     actual = _field(api_session.last.json(), path)

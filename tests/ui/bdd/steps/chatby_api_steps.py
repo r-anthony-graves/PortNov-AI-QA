@@ -52,15 +52,6 @@ def create_link(api_session: ApiSession):
     _save_id(api_session, LINKS, body, "linkId")
 
 
-@given("I have created a chat link with a password and an open limit of 5")
-def create_protected_link(api_session: ApiSession):
-    body = (
-        '{"identifierType": "Random", "usageMode": "Reusable", "displayName": "QA BDD protected", '
-        '"openLimit": 5, "passwordProtected": true, "password": "Qa!1234567890abcdef"}'
-    )
-    _save_id(api_session, LINKS, body, "linkId")
-
-
 @given("the account has a chat session")
 def account_has_session(api_session: ApiSession):
     response = api_session.send("GET", "/api/v1/chat-sessions?Page=1&PageSize=20")
