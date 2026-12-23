@@ -90,11 +90,39 @@ def new_visitor(browser: Browser) -> Generator[Callable[[], ChatbyPublicChatPage
 # Template list
 
 
-@given("all chat templates of my plan are in use")
-def limit_reached(templates_page: ChatbyTemplatesPage) -> None:
+@pytest.fixture()
+def added_templates(templates_page: ChatbyTemplatesPage) -> Generator[set[str], None, None]:
+    """Collect the titles that a scenario adds. Only new templates with these titles are deleted afterwards."""
+    templates_page.close_tour_tips_when_shown()
     templates_page.open()
-    if not templates_page.is_limit_reached():
-        pytest.skip("The account still has a free chat template")
+    earlier_paths = set(templates_page.edit_paths())
+    titles: set[str] = set()
+    yield titles
+    templates_page.open()
+    for path, title in zip(templates_page.edit_paths(), templates_page.titles()):
+        if path not in earlier_paths and title in titles:
+            templates_page.delete(path)
+            templates_page.open()
+
+
+@given("all chat templates of my plan are in use")
+def limit_reached(
+    page: Page,
+    base_url: str,
+    templates_page: ChatbyTemplatesPage,
+    added_templates: set[str],
+    portal_data: dict[str, Any],
+) -> None:
+    details = portal_data["new_template"]
+    while not templates_page.is_limit_reached():
+        used = len(templates_page.titles())
+        added_templates.add(details["Title"])
+        new_template = ChatbyTemplateEditorPage(page, base_url, "/Chats/Create")
+        new_template.open()
+        new_template.fill_details(details)
+        new_template.save()
+        templates_page.open()
+        assert len(templates_page.titles()) == used + 1
 
 
 @when("I open the chat template list")
@@ -334,7 +362,7 @@ def click_view_edit(editor: ChatbyTemplateEditorPage) -> None:
 
 @then(parsers.re(r'the System Prompt is "(?P<text>.*)"'))
 def prompt_is(editor: ChatbyTemplateEditorPage, text: str) -> None:
-    assert editor.prompt() == text
+    assert editor.prompt_once_it_is(text) == text
 
 
 @then("the System Prompt is in view mode")

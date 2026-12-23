@@ -15,6 +15,7 @@ class ChatbyTemplatesPage(ChatbyPortalPage):
         self._content = page.locator("#page-wrapper")
         self._rows = page.locator("tbody tr:has(form[action*='/Chats/Edit/'])")
         self._table = page.locator("#page-wrapper .table-responsive").first
+        self._new_template = page.locator("[data-fb022-new-template]")
         self._new_template_blocked = page.locator("[data-fb022-new-template-disabled]")
 
     def open(self) -> None:
@@ -22,6 +23,22 @@ class ChatbyTemplatesPage(ChatbyPortalPage):
 
     def titles(self) -> list[str]:
         return [row.locator("td").first.inner_text().strip() for row in self._rows.all()]
+
+    def edit_paths(self) -> list[str]:
+        return [row.locator("form[action*='/Chats/Edit/']").first.get_attribute("action") for row in self._rows.all()]
+
+    def initiator(self, title: str) -> str:
+        return self._rows.filter(has_text=title).locator("td").nth(1).inner_text().strip()
+
+    def start_new_template(self) -> None:
+        self._new_template.click()
+        self._page.wait_for_load_state("networkidle")
+
+    def delete(self, edit_path: str) -> None:
+        row = self._rows.filter(has=self._page.locator(f"form[action='{edit_path}']"))
+        row.locator("[data-actions-menu-button]").click()
+        self._row_menu_items.filter(has_text="Delete").click()
+        self.confirm_dialog_and_wait_for_page()
 
     def edit_path(self, title_start: str) -> str | None:
         """Return the edit address of the first template whose title starts with the given text."""

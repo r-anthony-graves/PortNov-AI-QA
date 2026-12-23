@@ -22,6 +22,7 @@ class ChatbyPortalPage:
         self._page_area = page.locator("#page-wrapper")
         self._page_content = page.locator("#page-wrapper .wrapper-content").first
         self._full_width_bars = page.locator("#page-wrapper .navbar-static-top, #page-wrapper .footer")
+        self._tour_tip = page.locator(".portal-onboarding-tour-popover")
         self._tap_areas = page.locator("#side-menu .profile-element > a, #side-menu .logo-element")
 
     def open_path(self, path: str) -> int:
@@ -38,6 +39,12 @@ class ChatbyPortalPage:
     def wait_until_ready(self) -> None:
         """Wait for the page scripts, because menus do not open before they are loaded."""
         self._page.wait_for_load_state("networkidle")
+
+    def close_tour_tips_when_shown(self) -> None:
+        """Press OK on each guided tour tip, because an open tip blocks the page. The tour itself stays on."""
+        self._page.add_locator_handler(
+            self._tour_tip, lambda tip: tip.locator("[data-role=ok]").click(), no_wait_after=True
+        )
 
     def menu_items(self) -> list[str]:
         return [text.strip() for text in self._menu_links.all_inner_texts()]

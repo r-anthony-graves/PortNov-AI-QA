@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from playwright.sync_api import Locator, Page
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from ai_qa.pages.chatby_portal_page import ChatbyPortalPage
 
@@ -91,14 +92,18 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
             "prompt": self.prompt(),
         }
 
+    def fill_details(self, details: dict[str, str]) -> None:
+        """Fill the form with details in the same shape as a snapshot."""
+        for name in self._fields:
+            self.fill(name, details[name])
+        self.choose_initiator(details["initiator"])
+        self.write_prompt(details["prompt"])
+
     def restore(self, saved: dict[str, str]) -> None:
         self.open()
         if self.snapshot() == saved:
             return
-        for name in self._fields:
-            self.fill(name, saved[name])
-        self.choose_initiator(saved["initiator"])
-        self.write_prompt(saved["prompt"])
+        self.fill_details(saved)
         self.save()
 
     # Tabs that depend on the plan
@@ -122,6 +127,16 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
 
     def prompt(self) -> str:
         return self._prompt.input_value()
+
+    def prompt_once_it_is(self, text: str) -> str:
+        """Return the prompt after waiting for the text, because the page fills it in just after the question closes."""
+        try:
+            self._page.wait_for_function(
+                "([field, text]) => field.value === text", arg=[self._prompt.element_handle(), text]
+            )
+        except PlaywrightTimeoutError:
+            pass
+        return self.prompt()
 
     def is_prompt_editable(self) -> bool:
         return self._prompt.is_visible()
@@ -191,6 +206,9 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
 
     def choose_system_template(self, label: str) -> None:
         self._system_templates.select_option(label=label)
+
+    def wait_until_prompt_is_filled(self) -> None:
+        self._page.wait_for_function("field => field.value.trim() !== ''", arg=self._prompt.element_handle())
 
     # Saved prompts
 

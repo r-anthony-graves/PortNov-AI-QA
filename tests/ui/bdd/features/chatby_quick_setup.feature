@@ -2,7 +2,7 @@
 Feature: Quick Setup assistant
 
   # A second Quick Setup dialog closes the first one, so do not run these scenarios in parallel.
-  # No setup is confirmed here: that needs a free chat template and creates real items.
+  # No setup is confirmed here. The scenarios in chatby_new_template.feature do that.
   Background:
     Given I am signed in to the Portal
 

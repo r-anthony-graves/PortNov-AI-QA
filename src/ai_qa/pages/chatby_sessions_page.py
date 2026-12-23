@@ -82,6 +82,8 @@ class ChatbySessionsPage(ChatbyPortalPage):
 
 
 class ChatbySessionDetailsPage(ChatbyPortalPage):
+    ATTEMPTS = 5
+
     def __init__(self, page: Page, base_url: str) -> None:
         super().__init__(page, base_url)
         self._transcript = page.locator("[data-fb011-transcript]")
@@ -95,6 +97,9 @@ class ChatbySessionDetailsPage(ChatbyPortalPage):
         self._operator_message = page.locator("#OperatorMessageBody")
         self._operator_send = page.locator("[data-fb011-operator-message-form] button[type=submit]")
         self._attachments = page.locator("[data-fb026-attachments]")
+        self._collected_fields = page.locator(".ibox").filter(
+            has=page.get_by_role("heading", name="Collected fields", exact=True)
+        )
 
     def wait_until_live(self) -> None:
         self._live.wait_for()
@@ -128,6 +133,17 @@ class ChatbySessionDetailsPage(ChatbyPortalPage):
     def send_as_operator(self, text: str) -> None:
         self._operator_message.fill(text)
         self._operator_send.click()
+
+    def collected_fields_text(self) -> str:
+        return " ".join(self._collected_fields.last.inner_text().split())
+
+    def wait_for_collected_field(self, name: str, value: str) -> bool:
+        """Reload until the field holds the value, because fields are saved after the reply."""
+        for _ in range(self.ATTEMPTS):
+            if f"{name} {value}" in self.collected_fields_text():
+                return True
+            self._page.reload(wait_until="load")
+        return False
 
     def attachments_text(self) -> str:
         return self._attachments.inner_text().strip()

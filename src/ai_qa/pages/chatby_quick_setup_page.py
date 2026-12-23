@@ -20,6 +20,7 @@ class ChatbyQuickSetupPage(ChatbyPortalPage):
         self._input = page.locator("[data-quick-setup-input]")
         self._send = page.locator("[data-quick-setup-send]")
         self._confirm = page.locator("[data-quick-setup-confirm]")
+        self._final_messages = self._finished_replies.filter(has_text="Setup is ready.")
         self._file_inputs = page.locator("[data-quick-setup-root] input[type=file]")
 
     def open(self) -> None:
@@ -57,6 +58,19 @@ class ChatbyQuickSetupPage(ChatbyPortalPage):
     def wait_for_confirm_button(self) -> bool:
         self._confirm.wait_for(timeout=self.REPLY_TIMEOUT_MS)
         return self._confirm.is_enabled()
+
+    def confirm_setup(self) -> None:
+        self._confirm.click()
+        self._final_messages.first.wait_for(timeout=self.REPLY_TIMEOUT_MS)
+
+    def final_messages(self) -> list[str]:
+        return [text.strip() for text in self._final_messages.locator("p").all_inner_texts()]
+
+    def final_links(self) -> list[str]:
+        return [link.get_attribute("href") for link in self._final_messages.locator("a").all()]
+
+    def count_in_answers(self, text: str) -> int:
+        return " ".join(self._assistant.all_inner_texts()).count(text)
 
     def allows_attachments(self) -> bool:
         return self._file_inputs.count() > 0

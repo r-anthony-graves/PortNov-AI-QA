@@ -27,5 +27,12 @@
   "contact_name": "Taylor Testwell",
   "notification_template_name": "QA BDD invitation",
   "support_chat_opening": "Need help? Ask your question or leave feedback. I can also create a support ticket and escalate it to our helpdesk team.",
-  "code_markdown": "line one\nline two\n\n```json\n{\n  \"a\": 1\n}\n```\n\n```xyz\n<b>x</b>\n```"
+  "code_markdown": "line one\nline two\n\n```json\n{\n  \"a\": 1\n}\n```\n\n```xyz\n<b>x</b>\n```",
+  "new_template": {
+    "Title": "QA BDD intake",
+    "initiator": "Bot",
+    "Opening message": "Hello! I am the QA intake assistant. What is your name?",
+    "Completion message": "Thanks {{client_name}}, we received your request on {{date}}.",
+    "prompt": "### Dialog instructions ###\nYou are a QA intake assistant. Collect the client's name and the request. Ask one short question at a time.\n\n### Extraction rules ###\n{\n  \"required_fields\": [\"name\", \"request\"],\n  \"business_data\": {\"name\": \"\", \"request\": \"\"}\n}\n\nMaintain structured business data using ONLY these fields:\n{\"name\": \"\", \"request\": \"\"}"
+  }
 }
