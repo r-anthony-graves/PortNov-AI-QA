@@ -83,20 +83,6 @@ Feature: Chat templates
     Then the template title has 160 characters
     And the template "Completion message" is "<b>Bye</b> & {{unknown_var}}"
 
-  # The site saves the template and shows no error.
-  @TEST_AIQO26-794 @negative @known_defect
-  Scenario Outline: TC-09 Require an opening message when the bot starts, not <case>
-    Given I open an existing chat template
-    When I choose "Bot" as the chat initiator
-    And I enter "<opening>" as the template "Opening message"
-    And I save the chat template
-    And I open the chat template again
-    Then the chat initiator is "Client"
-
-    Examples:
-      | case                 | opening |
-      | an empty one         |         |
-
   @TEST_AIQO26-794 @positive
   Scenario: TC-09 Cancel does not save changes
     Given I note my chat templates

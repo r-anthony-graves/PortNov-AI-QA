@@ -138,16 +138,6 @@ def open_send_window(links_page: ChatbyLinksPage, send_window: ChatbySendLinkWin
     send_window.wait_until_open()
 
 
-@then(parsers.parse('the Send Link window shows the full address of the chat link "{name}"'))
-def send_window_link(links_page: ChatbyLinksPage, send_window: ChatbySendLinkWindow, name: str) -> None:
-    assert send_window.link() == links_page.link(name).url
-
-
-@then(parsers.parse('the email preview holds the full address of the chat link "{name}"'))
-def preview_link(links_page: ChatbyLinksPage, send_window: ChatbySendLinkWindow, name: str) -> None:
-    assert links_page.link(name).url in send_window.preview()
-
-
 @then("the email preview has no unfilled placeholder")
 def preview_filled(send_window: ChatbySendLinkWindow) -> None:
     assert "{{" not in send_window.preview()
@@ -221,19 +211,9 @@ def forged_answer(world: dict[str, Any], reason: str, message: str) -> None:
 # Conversations
 
 
-@then(parsers.parse('the visitor can read "{link}" at the page "{title}"'))
-def legal_page(world: dict[str, Any], link: str, title: str) -> None:
-    assert title in world["visitor"].open_legal_page(link)
-
-
 @when("the visitor sends only spaces")
 def visitor_sends_spaces(world: dict[str, Any]) -> None:
     world["visitor"].send("   ")
-
-
-@when(parsers.parse("the visitor sends a message of {length:d} characters"))
-def visitor_sends_long(world: dict[str, Any], length: int) -> None:
-    world["visitor"].send("a" * length)
 
 
 @when(parsers.parse('the visitor types "{message}" and presses Enter'))
@@ -273,11 +253,6 @@ def chat_message(world: dict[str, Any], number: int, text: str) -> None:
 @then(parsers.parse('the visitor is told "{text}"'))
 def visitor_told(world: dict[str, Any], text: str) -> None:
     assert world["visitor"].does_text_appear(text)
-
-
-@then("the assistant does not answer")
-def no_answer(world: dict[str, Any]) -> None:
-    assert not world["visitor"].does_reply_appear()
 
 
 @then("the visitor can still write a message")

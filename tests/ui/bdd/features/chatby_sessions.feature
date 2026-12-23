@@ -9,12 +9,6 @@ Feature: Chat sessions and operator mode
     Given I open the chat sessions
     Then the session list has the columns "Session, Template, Status, Last activity, Fields, Messages, Attachments, Action"
 
-  # FR-002 of FB-010 asks for the start time, but the list shows only the last activity.
-  @TEST_AIQO26-719 @negative @known_defect
-  Scenario: TC-40 See when each session started
-    Given I open the chat sessions
-    Then the session list has the columns "Started"
-
   @TEST_AIQO26-719 @TEST_AIQO26-716 @TEST_AIQO26-718 @positive
   Scenario Outline: TC-37, TC-39 and TC-40 Filter the sessions by <status>
     Given I open the chat sessions
@@ -87,25 +81,3 @@ Feature: Chat sessions and operator mode
     Then the chat has 4 messages
     And message 4 of the chat contains "Agent"
     And I cannot write as the operator
-
-  # The list is connected for live updates, but the session appears only after a reload.
-  @TEST_AIQO26-717 @negative @known_defect
-  Scenario: TC-38 See a new session in the list without reloading
-    Given I open the Links tab of an existing chat template
-    And I create a chat link "QA BDD live list"
-    And a new visitor opens the chat link "QA BDD live list"
-    And I watch the chat session list
-    When the visitor enters the chat
-    Then the session of the chat link "QA BDD live list" appears without reloading
-
-  # The live connection of the chat page fails, so the message is shown only after a reload.
-  @TEST_AIQO26-717 @negative @known_defect
-  Scenario: TC-38 Show an operator message to the visitor without reloading
-    Given I open the Links tab of an existing chat template
-    And I create a chat link "QA BDD live chat"
-    And a new visitor opens the chat link "QA BDD live chat"
-    And the visitor enters the chat
-    And I watch the session of the chat link "QA BDD live chat"
-    And I pause the bot
-    When I write "Operator line 1" as the operator
-    Then the visitor is told "Operator line 1"

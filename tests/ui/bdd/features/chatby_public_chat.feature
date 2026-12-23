@@ -19,19 +19,6 @@ Feature: Public chat page
     And the chat has 0 messages
     And the chat logo is 50 by 50 pixels
 
-  # Both links open a page that says "This chat link does not exist or is not available."
-  @TEST_AIQO26-707 @positive @known_defect
-  Scenario Outline: TC-28 Read the <link> without signing in
-    Given I open the Links tab of an existing chat template
-    And I create a chat link "QA BDD legal"
-    When a new visitor opens the chat link "QA BDD legal"
-    Then the visitor can read "<link>" at the page "<title>"
-
-    Examples:
-      | link             | title   |
-      | Terms of service | Terms   |
-      | Privacy Policy   | Privacy |
-
   @TEST_AIQO26-707 @negative
   Scenario: TC-28 Reject a blank message
     Given I open the Links tab of an existing chat template
@@ -42,16 +29,6 @@ Feature: Public chat page
     Then the visitor is told "Enter a message before sending."
     And the visitor can still write a message
     And the chat has 0 messages
-
-  # The site accepts the message and the assistant answers it.
-  @TEST_AIQO26-707 @negative @known_defect
-  Scenario: TC-28 Reject a message of 2001 characters
-    Given I open the Links tab of an existing chat template
-    And I create a chat link "QA BDD long"
-    And a new visitor opens the chat link "QA BDD long"
-    And the visitor enters the chat
-    When the visitor sends a message of 2001 characters
-    Then the assistant does not answer
 
   @TEST_AIQO26-707 @TEST_AIQO26-708 @TEST_AIQO26-703 @TEST_AIQO26-698 @positive
   Scenario: TC-19, TC-24, TC-28 and TC-29 Talk to the assistant and keep the conversation

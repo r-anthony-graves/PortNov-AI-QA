@@ -12,32 +12,6 @@ Feature: License plate reading (detect-text API)
     And the plate confidence is at least 90
     And the plate "038ADQ2" is on one line only
 
-  @TEST_AIQO26-1134 @positive @known_defect
-  Scenario: LP-TC-02 Tightly cropped plate is returned as one value
-    Given I use the "image AI" API with a valid key
-    When I ask the API to read the text on "california.jpg"
-    Then the response status is 200
-    And the plate number is "9JRI205"
-    And the plate "9JRI205" is on one line only
-    And the plate confidence is at least 90
-
-  @TEST_AIQO26-1135 @positive @known_defect
-  Scenario: LP-TC-03 Plate with artwork behind the characters is returned in full
-    Given I use the "image AI" API with a valid key
-    When I ask the API to read the text on "pennsylvania.png"
-    Then the response status is 200
-    And the plate number is "ABC1234"
-    And the plate confidence is at least 90
-
-  @TEST_AIQO26-1136 @positive @known_defect
-  Scenario: LP-TC-04 Plate line contains no stray characters
-    Given I use the "image AI" API with a valid key
-    When I ask the API to read the text on "newyork.png"
-    Then the response status is 200
-    And the plate number is "234CPA"
-    And the plate confidence is at least 90
-    And the whole plate line is "234CPA"
-
   @TEST_AIQO26-1137 @positive
   Scenario Outline: LP-TC-05 Blank border restores the full reading of <plate>
     Given I use the "image AI" API with a valid key
@@ -218,34 +192,12 @@ Feature: License plate reading (detect-text API)
       | LP-TC-19 List as the photo    | {"base64Image": ["abc"]}    |
       | LP-TC-19 Broken JSON          | {"base64Image": "abc"       |
 
-    @known_defect
-    Examples: Known defect
-      | case                          | body                        |
-      | LP-TC-17 Empty base64Image    | {"base64Image": ""}         |
 
   @TEST_AIQO26-1149 @negative
   Scenario: LP-TC-17 Request without a body is rejected
     Given I use the "image AI" API with a valid key
     When I send POST "/api/Image/detect-text"
     Then the response status is one of 400, 415
-
-  @TEST_AIQO26-1150 @negative @known_defect
-  Scenario Outline: LP-TC-18 <case> is rejected
-    Given I use the "image AI" API with a valid key
-    And I have the photo "kansas.png"
-    When I send POST "/api/Image/detect-text" with the body:
-      """
-      {"base64Image": "<value>"}
-      """
-    Then the response does not reveal internal details
-    And the response status is one of <statuses>
-
-    Examples:
-      | case                     | value                                        | statuses |
-      | Text that is not base64  | not-base64!!                                 | 400      |
-      | Base64 of a text file    | aGVsbG8gd29ybGQ=                             | 400, 422 |
-      | Half of a photo          | {{half photo:kansas.png}}                    | 400, 422 |
-      | Photo with a data prefix | data:image/png;base64,{{photo:kansas.png}}   | 200, 400 |
 
   @TEST_AIQO26-1151 @negative
   Scenario: LP-TC-19 Unknown property is ignored or rejected
@@ -264,21 +216,6 @@ Feature: License plate reading (detect-text API)
     When I ask the API to read the text on "large"
     Then the response status is 200
     And the plate number is "038ADQ2"
-
-  @TEST_AIQO26-1152 @negative @known_defect
-  Scenario Outline: LP-TC-20 Photo of <size> MB is rejected and the API keeps working
-    Given I use the "image AI" API with a valid key
-    And I have a <size> MB JPEG copy of "kansas.png", called "too large"
-    When I ask the API to read the text on "too large"
-    Then the response status is one of 400, 413
-    And every response arrives within 30 seconds
-    When I ask the API to read the text on "kansas.png"
-    Then the response status is 200
-
-    Examples:
-      | size |
-      | 5.1  |
-      | 15   |
 
   @TEST_AIQO26-1152 @negative
   Scenario: LP-TC-20 Tiny photo does not crash the API

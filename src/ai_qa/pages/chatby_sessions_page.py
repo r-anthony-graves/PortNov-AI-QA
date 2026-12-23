@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 
 from playwright.sync_api import Page
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from ai_qa.pages.chatby_portal_page import ChatbyPortalPage
 
@@ -76,21 +75,6 @@ class ChatbySessionsPage(ChatbyPortalPage):
 
     def wait_until_live(self) -> None:
         self._live.wait_for()
-
-    def session_ids(self) -> list[str]:
-        return self._rows.evaluate_all("rows => rows.map(row => row.dataset.fb011SessionRow)")
-
-    def does_new_session_appear(self, link_name: str, known_ids: list[str]) -> bool:
-        """Wait for a live update that adds a session of this link that was not listed before."""
-        try:
-            self._page.wait_for_function(
-                """([name, known]) => [...document.querySelectorAll('tr[data-fb010-session-row]')]
-                    .some(row => row.innerText.includes(name) && !known.includes(row.dataset.fb011SessionRow))""",
-                arg=[link_name, known_ids],
-            )
-        except PlaywrightTimeoutError:
-            return False
-        return True
 
     def open_newest_session(self, link_name: str = "") -> None:
         self._rows.filter(has_text=link_name).first.get_by_role("link", name="Open").click()

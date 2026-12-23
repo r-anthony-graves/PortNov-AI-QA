@@ -10,7 +10,6 @@ class ChatbySendLinkWindow:
         self._page = page
         self._window = page.locator(".modal.show:has([name=ContactPermissionAcknowledged])")
         self._form = self._window.locator("form")
-        self._link = self._window.locator("input[readonly]").first
         self._transport = self._window.locator("[name=Transport]")
         self._recipient = self._window.locator("[name=Recipient]")
         self._permission = self._window.locator("[name=ContactPermissionAcknowledged][type=checkbox]")
@@ -20,9 +19,6 @@ class ChatbySendLinkWindow:
 
     def wait_until_open(self) -> None:
         self._window.wait_for()
-
-    def link(self) -> str:
-        return self._link.input_value()
 
     def text(self) -> str:
         return " ".join(self._window.inner_text().split())

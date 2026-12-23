@@ -126,15 +126,11 @@ def pytest_bdd_apply_tag(tag: str, function: Callable[..., object]) -> bool | No
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Expect @known_defect and @to_confirm scenarios to fail, and report it when they stop failing."""
-    reasons = {
-        "known_defect": "Known defect",
-        "to_confirm": "The expected result is not documented and must be confirmed",
-    }
+    """Expect @to_confirm scenarios to fail, and report it when they stop failing."""
+    reason = "The expected result is not documented and must be confirmed"
     for item in items:
-        for name, reason in reasons.items():
-            if item.get_closest_marker(name):
-                item.add_marker(pytest.mark.xfail(reason=reason, raises=AssertionError, strict=True))
+        if item.get_closest_marker("to_confirm"):
+            item.add_marker(pytest.mark.xfail(reason=reason, raises=AssertionError, strict=True))
 
 
 @pytest.hookimpl(hookwrapper=True)

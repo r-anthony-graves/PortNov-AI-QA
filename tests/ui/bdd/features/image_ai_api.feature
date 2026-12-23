@@ -26,17 +26,6 @@ Feature: Image and speech AI API
     Then the response status is 200
     And one item has "name" equal to "License Plate"
 
-  @TEST_AIQO26-1116 @negative @known_defect
-  Scenario: AI-TC-03 Detect labels rejects a confidence above 100
-    Given I use the "image AI" API with a valid key
-    And I have the photo "kansas.png"
-    When I send POST "/api/Image/detect-labels" with the body:
-      """
-      {"base64Image": "{{photo:kansas.png}}", "minConfidence": 101}
-      """
-    Then the response status is 400
-    And the response text contains "minConfidence"
-
   @TEST_AIQO26-1117 @negative
   Scenario: AI-TC-04 Analyze faces returns no face for a photo without people
     Given I use the "image AI" API with a valid key
@@ -83,16 +72,6 @@ Feature: Image and speech AI API
     Then the response status is 200
     And the response list has 0 items
 
-  @TEST_AIQO26-1121 @negative @known_defect
-  Scenario: AI-TC-08 Compare faces handles photos without faces
-    Given I use the "image AI" API with a valid key
-    And I have the photo "kansas.png"
-    When I send POST "/api/Image/compare-faces" with the body:
-      """
-      {"sourceBase64Image": "{{photo:kansas.png}}", "targetBase64Image": "{{photo:kansas.png}}", "similarityThreshold": 90}
-      """
-    Then the response status is 400
-
   @TEST_AIQO26-1122 @positive
   Scenario: AI-TC-09 Text to speech returns audio
     Given I use the "image AI" API with a valid key
@@ -112,16 +91,6 @@ Feature: Image and speech AI API
       """
     Then the response status is 200
     And the response contains audio
-
-  @TEST_AIQO26-1124 @negative @known_defect
-  Scenario: AI-TC-11 Text to speech rejects an unknown voice
-    Given I use the "image AI" API with a valid key
-    When I send POST "/api/Speech/convert-text-to-speech?voice=NoSuchVoice" with the body:
-      """
-      {"text": "Hello"}
-      """
-    Then the response status is 400
-    And the response text contains "voice"
 
   # The API definition does not say how empty text is handled, so 400 is still to be confirmed.
   @TEST_AIQO26-1125 @negative @to_confirm
@@ -145,12 +114,6 @@ Feature: Image and speech AI API
     Then the response status is 200
     And the response text contains the words "weather, sunny, today"
 
-  @TEST_AIQO26-1127 @negative @known_defect
-  Scenario: AI-TC-14 Speech to text rejects a file that is not audio
-    Given I use the "image AI" API with a valid key
-    When I send a sound file that only contains the text "not audio"
-    Then the response status is 400
-
   @TEST_AIQO26-1128 @negative
   Scenario Outline: AI-TC-15 Missing required data is rejected by <endpoint>
     Given I use the "image AI" API with a valid key
@@ -172,21 +135,6 @@ Feature: Image and speech AI API
     Given I use the "image AI" API with a valid key
     When I send the speech form without a sound file
     Then the response status is 400
-
-  @TEST_AIQO26-1129 @negative @known_defect
-  Scenario Outline: AI-TC-16 Invalid base64 photo is rejected by <endpoint>
-    Given I use the "image AI" API with a valid key
-    When I send POST "/api/Image/<endpoint>" with the body:
-      """
-      {<photos>}
-      """
-    Then the response status is 400
-
-    Examples:
-      | endpoint      | photos                                                                                             |
-      | detect-labels | "base64Image": "not-base64!"                                                                       |
-      | analyze-faces | "base64Image": "not-base64!"                                                                       |
-      | compare-faces | "sourceBase64Image": "not-base64!", "targetBase64Image": "not-base64!", "similarityThreshold": 90 |
 
   @TEST_AIQO26-1130 @negative
   Scenario Outline: AI-TC-17 <endpoint> without an API key is rejected

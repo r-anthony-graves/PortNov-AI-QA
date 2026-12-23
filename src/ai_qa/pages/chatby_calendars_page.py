@@ -26,7 +26,6 @@ class ChatbyCalendarsPage(ChatbyPortalPage):
             "Booking horizon": page.locator("#BookingHorizonDays"),
         }
         self._time_zone = page.locator("#TimeZoneId")
-        self._weekdays = page.locator("[name=AllowedWeekdays]:visible")
         self._create_submit = self._content.locator("button[type=submit]", has_text="Save").first
         self._errors = self._content.locator(".text-danger")
         self._tabs = page.locator(".nav-tabs a")
@@ -73,10 +72,6 @@ class ChatbyCalendarsPage(ChatbyPortalPage):
 
     def fill_setting(self, name: str, value: str) -> None:
         self._create_fields[name].fill(value)
-
-    def clear_weekdays(self) -> None:
-        for weekday in self._weekdays.all():
-            weekday.uncheck()
 
     def save_new_calendar(self) -> None:
         self._create_submit.click()
@@ -152,9 +147,6 @@ class ChatbyCalendarsPage(ChatbyPortalPage):
             self._excluded_submit.click()
 
     # Month view
-
-    def more_events_label(self) -> str:
-        return self._month_more.first.inner_text().strip()
 
     def show_all_events_of_busy_day(self) -> None:
         self._month_more.first.click()

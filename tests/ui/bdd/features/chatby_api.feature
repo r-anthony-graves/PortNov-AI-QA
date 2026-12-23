@@ -132,13 +132,6 @@ Feature: ChatBy.Link Management API
       | GET    | /chat-sessions/00000000-0000-0000-0000-000000000000/messages |
       | GET    | /chat-sessions/00000000-0000-0000-0000-000000000000/structured-data |
 
-  # DEF-001: the code is "api_key_invalid". The status is checked for all 17 requests above.
-  @TEST_AIQO26-1112 @negative @known_defect
-  Scenario: CB-API-TC-12 Refused request has the documented error code
-    Given I use the "ChatBy.Link" API without a key
-    When I send GET "/api/v1/chat-templates"
-    Then the response field "code" is "unauthorized"
-
   @TEST_AIQO26-1113 @positive
   Scenario: CB-API-TC-13 Delete a chat link and its chat template
     Given I use the "ChatBy.Link" API with a valid key

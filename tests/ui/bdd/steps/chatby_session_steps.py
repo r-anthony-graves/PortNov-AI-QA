@@ -102,20 +102,6 @@ def open_session_with_status(sessions_page: ChatbySessionsPage, status: str) -> 
     sessions_page.open_newest_session()
 
 
-@given("I watch the chat session list")
-def watch_session_list(sessions_page: ChatbySessionsPage, world: dict[str, Any]) -> None:
-    sessions_page.open()
-    sessions_page.wait_until_live()
-    world["known_sessions"] = sessions_page.session_ids()
-
-
-@then(parsers.parse('the session of the chat link "{name}" appears without reloading'))
-def session_appears(sessions_page: ChatbySessionsPage, world: dict[str, Any], name: str) -> None:
-    # Older runs leave sessions with the same link name, so only a new one counts.
-    assert sessions_page.does_new_session_appear(name, world["known_sessions"])
-
-
-@given(parsers.parse('I watch the session of the chat link "{name}"'))
 @when(parsers.parse('I watch the session of the chat link "{name}"'))
 def watch_session(
     sessions_page: ChatbySessionsPage, session_details: ChatbySessionDetailsPage, name: str
@@ -130,7 +116,6 @@ def live_message(session_details: ChatbySessionDetailsPage, role: str, text: str
     session_details.wait_for_message(role, text)
 
 
-@given("I pause the bot")
 @when("I pause the bot")
 def pause_bot(session_details: ChatbySessionDetailsPage) -> None:
     session_details.pause_bot()

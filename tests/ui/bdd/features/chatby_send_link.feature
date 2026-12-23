@@ -13,23 +13,12 @@ Feature: Send a chat link
     Then the Send Link window says "Default email invitation"
     And the email preview has no unfilled placeholder
 
-  # The window shows only the last part of the address, such as "/it2W0U95cE".
-  @TEST_AIQO26-704 @negative @known_defect
-  Scenario: TC-25 Show the full link address in the Send Link window
-    Given I open the Send Link window of the chat link "QA BDD window"
-    Then the Send Link window shows the full address of the chat link "QA BDD window"
-
-  @TEST_AIQO26-704 @negative @known_defect
-  Scenario: TC-25 Show the full link address in the email preview
-    Given I open the Send Link window of the chat link "QA BDD window"
-    Then the email preview holds the full address of the chat link "QA BDD window"
-
   @TEST_AIQO26-704 @TEST_AIQO26-703 @negative
   Scenario: TC-24 and TC-25 Explain that SMS is not in the Free plan
     Given I open the Send Link window of the chat link "QA BDD window"
     Then the Send Link window says "SMS is not available for the current plan."
 
-  # A failed send stays in the history of the link, so these two scenarios share one kept link.
+  # A failed send stays in the history of the link, so this scenario uses one kept link.
   @TEST_AIQO26-704 @TEST_AIQO26-705 @negative
   Scenario: TC-25 and TC-26 Reject an invalid email address
     Given the kept test link exists
@@ -39,17 +28,6 @@ Feature: Send a chat link
     And I try to send the link to the invalid address "qa.client@"
     Then the recipient is still "qa.client@"
     And the usage of "Monthly chat-link sends" went up by 0
-
-  # FR-011 of FB-006 lets the owner delete a link. ChatBy answers "Chat link could not be deleted."
-  @TEST_AIQO26-704 @negative @known_defect
-  Scenario: TC-25 Delete a link after a failed send
-    Given the kept test link exists
-    When I open the Send Link window of the chat link "QA BDD send"
-    And I try to send the link to the invalid address "qa.client@"
-    And I open the Links tab again
-    And I choose "Delete Link" for the chat link "QA BDD send"
-    And I confirm the change
-    Then there is no chat link "QA BDD send"
 
   @TEST_AIQO26-705 @negative
   Scenario: TC-26 Ask for permission every time

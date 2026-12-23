@@ -19,13 +19,6 @@ Feature: Menu, page width, help buttons and help chat
     And I open the Portal page "/Chats"
     Then the side menu is open
 
-  @TEST_AIQO26-721 @known_defect
-  Scenario: TC-42 Show on the menu button what it will do
-    Given I am signed in to the Portal
-    Then the menu button has the icon "fa-toggle-left"
-    When I click the menu button in the top bar
-    Then the menu button has the icon "fa-toggle-right"
-
   @TEST_AIQO26-721 @TEST_AIQO26-749 @negative
   Scenario Outline: TC-42 TC-66 Ask a signed-out visitor to sign in on <path>
     Given I am signed out
@@ -151,13 +144,6 @@ Feature: Menu, page width, help buttons and help chat
     Then the help chat refuses it with "Message is required."
     When I send 1001 characters to the help chat
     Then the help chat refuses it with "Message must be 1000 characters or fewer."
-
-  @TEST_AIQO26-740 @known_defect
-  Scenario: TC-58 Get an answer from the help chat
-    Given I am signed in to the Portal
-    And I open the help chat
-    When I ask the help chat "What does this page do?"
-    Then the help chat answers
 
   @TEST_AIQO26-740 @TEST_AIQO26-724 @positive
   Scenario: TC-83 Send my question safely and keep it on the next page

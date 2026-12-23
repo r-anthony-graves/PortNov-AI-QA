@@ -9,7 +9,7 @@
 | Environment | `https://platform-test.chatby.link` (test) |
 | Found | December 3, 2026 |
 | Tools | PowerShell 7, curl |
-| Reporter | |
+| Reporter | Ray Graves |
 
 ## Summary
 

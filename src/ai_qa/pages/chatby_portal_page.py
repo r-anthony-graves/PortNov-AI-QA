@@ -56,9 +56,6 @@ class ChatbyPortalPage:
     def is_menu_collapsed(self) -> bool:
         return "mini-navbar" in (self._body.get_attribute("class") or "")
 
-    def menu_toggle_icon(self) -> str:
-        return self._menu_toggle.locator("i").get_attribute("class") or ""
-
     def tap_highlights(self) -> set[tuple[str, str]]:
         """Return the tap colour and text selection of the logo and the user settings."""
         styles = self._tap_areas.evaluate_all(

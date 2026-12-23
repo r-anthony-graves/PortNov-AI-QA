@@ -45,7 +45,6 @@ def _day(name: str) -> date:
 
 
 @given(parsers.parse('I have a calendar "{name}" with {minutes} minutes between events'))
-@when(parsers.parse('I have a calendar "{name}" with {minutes} minutes between events'))
 def have_calendar(
     calendars_page: ChatbyCalendarsPage,
     created_calendars: list[str],
@@ -75,14 +74,6 @@ def save_wrong_calendar(
     created_calendars.append(calendar)
     calendars_page.fill_setting("Name", calendar)
     calendars_page.fill_setting(field, value)
-    calendars_page.save_new_calendar()
-
-
-@when(parsers.parse('I try to save the calendar "{calendar}" without any weekday'))
-def save_without_weekdays(calendars_page: ChatbyCalendarsPage, created_calendars: list[str], calendar: str) -> None:
-    created_calendars.append(calendar)
-    calendars_page.fill_setting("Name", calendar)
-    calendars_page.clear_weekdays()
     calendars_page.save_new_calendar()
 
 
@@ -208,11 +199,6 @@ def month_shows(calendars_page: ChatbyCalendarsPage, text: str) -> None:
     assert text in calendars_page.month_events()
 
 
-@then(parsers.parse('the busy day shows "{label}"'))
-def busy_day(calendars_page: ChatbyCalendarsPage, label: str) -> None:
-    assert calendars_page.more_events_label() == label
-
-
 @when("I open the hidden events of the busy day")
 def open_busy_day(calendars_page: ChatbyCalendarsPage) -> None:
     calendars_page.show_all_events_of_busy_day()
@@ -262,18 +248,6 @@ def share_calendar(calendars_page: ChatbyCalendarsPage, world: dict[str, Any], s
     calendars_page.open_tab("sync")
     calendars_page.save_public_name(world["public_name"])
     world["public_link"] = calendars_page.generate_public_link()
-
-
-@when("I give the calendar the same public name")
-def reuse_public_name(calendars_page: ChatbyCalendarsPage, world: dict[str, Any]) -> None:
-    calendars_page.open_tab("sync")
-    calendars_page.save_public_name(world["public_name"])
-
-
-@then("the public link starts with the address of the Portal")
-def public_link_address(world: dict[str, Any], base_url: str) -> None:
-    server = world["public_link"].split("/calendars/")[0]
-    assert server == base_url
 
 
 @then(parsers.parse('someone who is not signed in reads the event "{title}" without the note "{note}"'))

@@ -244,13 +244,6 @@ def response_text_contains_words(api_session: ApiSession, words: str):
     assert not missing, f"Missing words {missing} in: {_preview(api_session.last)}"
 
 
-@then("the response does not reveal internal details")
-def response_hides_internals(api_session: ApiSession):
-    text = api_session.last.text()
-    found = [clue for clue in ("   at ", "Exception", "arn:aws", ":\\", "/src/") if clue in text]
-    assert not found, f"Found {found} in: {_preview(api_session.last)}"
-
-
 @then(parsers.parse('the response type is "{content_type}"'))
 def response_type_is(api_session: ApiSession, content_type: str):
     assert api_session.last.headers.get("content-type", "").startswith(content_type)

@@ -6,7 +6,6 @@ import re
 from dataclasses import dataclass
 
 from playwright.sync_api import Page
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 
 @dataclass(frozen=True)
@@ -16,16 +15,12 @@ class SupportChatRequest:
 
 
 class ChatbySupportChat:
-    ANSWER_TIMEOUT_MS = 30_000
 
     def __init__(self, page: Page) -> None:
         self._page = page
         self._launcher = page.get_by_test_id("fb045-support-chat-launcher")
         self._panel = page.get_by_test_id("fb045-support-chat-panel")
         self._messages = self._panel.locator(".support-chat-message")
-        self._answers = self._panel.locator(
-            "[data-role=support]:not([data-status=opening]) .support-chat-message-text:not(:empty)"
-        )
         self._input = page.get_by_test_id("fb045-support-chat-input")
         self._send = page.get_by_test_id("fb045-support-chat-send")
         self._error = page.get_by_test_id("fb045-support-chat-error")
@@ -57,10 +52,3 @@ class ChatbySupportChat:
 
     def error(self) -> str:
         return self._error.inner_text().strip()
-
-    def does_answer_appear(self) -> bool:
-        try:
-            self._answers.first.wait_for(timeout=self.ANSWER_TIMEOUT_MS)
-        except PlaywrightTimeoutError:
-            return False
-        return True

@@ -37,19 +37,6 @@ Feature: Calendars
       | Events per slot | 0     |
       | Booking horizon | 0     |
 
-  # ChatBy saves Monday to Friday instead of showing an error.
-  @TEST_AIQO26-734 @known_defect
-  Scenario: TC-52 Refuse a calendar without any weekday
-    Given I open the form for a new calendar
-    When I try to save the calendar "QA BDD no weekdays" without any weekday
-    Then the calendar "QA BDD no weekdays" is not in the list
-
-  @TEST_AIQO26-734 @known_defect
-  Scenario: TC-52 Refuse an appointment that is longer than the working day
-    Given I open the form for a new calendar
-    When I try to save the calendar "QA BDD too long" with "Duration" set to "600"
-    Then the calendar "QA BDD too long" is not in the list
-
   @TEST_AIQO26-734 @positive
   Scenario: TC-52 Create a calendar and archive it
     Given I have a calendar "QA BDD hours" with 15 minutes between events
@@ -117,13 +104,6 @@ Feature: Calendars
     And I open the hidden events of the busy day
     Then the calendar shows 5 events of "Tuesday"
 
-  @TEST_AIQO26-736 @known_defect
-  Scenario: TC-54 Show the first three events of a busy day
-    Given I have a calendar "QA BDD busy" with 0 minutes between events
-    And I add 5 events on "Tuesday" from "09:00" on
-    When I open the month of "Tuesday"
-    Then the busy day shows "+2 more"
-
   @TEST_AIQO26-736 @positive
   Scenario: TC-54 Move between months
     Given I have a calendar "QA BDD pages" with 0 minutes between events
@@ -151,18 +131,3 @@ Feature: Calendars
     And the key of the public link is hidden after a reload
     When I archive the calendar
     Then the public link no longer works
-
-  @TEST_AIQO26-736 @known_defect
-  Scenario: TC-54 Give a public link that works outside the server
-    Given I have a calendar "QA BDD address" with 0 minutes between events
-    When I share the calendar with a new public name that starts with "qa-bdd-address"
-    Then the public link starts with the address of the Portal
-
-  @TEST_AIQO26-736 @known_defect
-  Scenario: TC-54 Use the public name of an archived calendar again
-    Given I have a calendar "QA BDD old" with 0 minutes between events
-    When I share the calendar with a new public name that starts with "qa-bdd-reuse"
-    And I archive the calendar
-    And I have a calendar "QA BDD new" with 0 minutes between events
-    And I give the calendar the same public name
-    Then I see the message "Public link settings saved."

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from urllib.parse import urljoin
-
 from playwright.sync_api import Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
@@ -50,23 +48,9 @@ class ChatbyPublicChatPage:
         self._continue.click()
         self._page.wait_for_load_state("networkidle")
 
-    def open_legal_page(self, name: str) -> str:
-        """Follow a legal link in the same window and return the heading of the page."""
-        address = self._page.get_by_role("link", name=name, exact=True).get_attribute("href")
-        self._page.goto(urljoin(self._page.url, address))
-        return self._page.get_by_role("heading").first.inner_text().strip()
-
     def send(self, message: str) -> None:
         self._message.fill(message)
         self._send.click()
-
-    def does_reply_appear(self) -> bool:
-        """Wait for a second message: the sent message and an answer to it."""
-        try:
-            self._messages.nth(1).wait_for(timeout=self.LIVE_UPDATE_TIMEOUT_MS)
-        except PlaywrightTimeoutError:
-            return False
-        return True
 
     def send_with_enter_key(self, message: str) -> None:
         self._message.fill(message)

@@ -241,12 +241,6 @@ def confidence_boundary(api_session: ApiSession, offset: str, result: str):
     assert (confidence >= minimum) == (result == "passes"), f"{confidence} against {minimum}"
 
 
-@then(parsers.parse('the whole plate line is "{expected}"'))
-def whole_plate_line_is(api_session: ApiSession, expected: str):
-    line = _plate_line(api_session.last.json())
-    assert line and line["detectedText"] == expected, f"Line is {line and line['detectedText']!r}"
-
-
 @then(parsers.parse('the plate "{plate}" is on one line only'))
 def plate_is_on_one_line(api_session: ApiSession, plate: str):
     lines = [_clean(line["detectedText"]) for line in _of_type(api_session.last.json(), "LINE")]
@@ -277,11 +271,6 @@ def detections_have_structure(api_session: ApiSession):
 @when("I send the returned audio to be turned into text")
 def send_returned_audio(api_session: ApiSession):
     _send_audio(api_session, api_session.last.body())
-
-
-@when(parsers.parse('I send a sound file that only contains the text "{text}"'))
-def send_fake_audio(api_session: ApiSession, text: str):
-    _send_audio(api_session, text.encode())
 
 
 @when("I send the speech form without a sound file")

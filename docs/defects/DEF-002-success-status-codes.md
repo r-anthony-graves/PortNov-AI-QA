@@ -9,7 +9,7 @@
 | Environment | `https://platform-test.chatby.link` (test) |
 | Found | December 3, 2026 |
 | Tools | Postman CLI 1.75.0 |
-| Reporter | |
+| Reporter | Ray Graves |
 
 ## Summary
 

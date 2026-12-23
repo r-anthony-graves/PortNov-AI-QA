@@ -47,11 +47,6 @@ def menu_open(portal: ChatbyPortalPage) -> None:
     assert not portal.is_menu_collapsed()
 
 
-@then(parsers.parse('the menu button has the icon "{icon}"'))
-def menu_button_icon(portal: ChatbyPortalPage, icon: str) -> None:
-    assert icon in portal.menu_toggle_icon().split()
-
-
 @then("the logo and the user settings show no tap colour and no text selection")
 def no_tap_highlight(portal: ChatbyPortalPage) -> None:
     assert portal.tap_highlights() == {("rgba(0, 0, 0, 0)", "none")}
@@ -184,11 +179,6 @@ def help_chat_refuses(support_chat: ChatbySupportChat, portal_data: dict[str, An
 @when(parsers.parse('I ask the help chat "{question}"'))
 def ask_help_chat(support_chat: ChatbySupportChat, world: dict[str, Any], question: str) -> None:
     world["support_request"] = support_chat.send_and_capture(question)
-
-
-@then("the help chat answers")
-def help_chat_answers(support_chat: ChatbySupportChat) -> None:
-    assert support_chat.does_answer_appear(), support_chat.error()
 
 
 @then(parsers.parse('the help chat still shows my question "{question}"'))

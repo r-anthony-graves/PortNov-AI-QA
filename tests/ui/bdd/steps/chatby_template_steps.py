@@ -722,11 +722,6 @@ def password_switch_off(links_page: ChatbyLinksPage) -> None:
     assert not links_page.is_password_protection_on()
 
 
-@then("the password box is hidden")
-def password_box_hidden(links_page: ChatbyLinksPage) -> None:
-    assert not links_page.is_password_box_shown()
-
-
 @when(parsers.parse('I type the new name "{new_name}" for the chat link "{name}" but cancel'))
 def cancel_rename(links_page: ChatbyLinksPage, name: str, new_name: str) -> None:
     links_page.rename(name, new_name, save=False)

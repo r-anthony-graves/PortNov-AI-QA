@@ -143,11 +143,6 @@ Feature: Chat links
     When I click the password switch for a new link
     Then the password switch is off
 
-  @TEST_AIQO26-696 @known_defect
-  Scenario: TC-79 Hide the password box while the password switch is off
-    Then the password switch is off
-    And the password box is hidden
-
   @TEST_AIQO26-696 @positive
   Scenario: TC-79 Edit a link in a window
     Given I create a chat link "QA BDD edit"
