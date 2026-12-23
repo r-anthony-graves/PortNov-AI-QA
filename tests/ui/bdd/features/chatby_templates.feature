@@ -119,3 +119,32 @@ Feature: Chat templates
       | ?tab=advanced        |
       | ?tab=required-fields |
       | ?tab=branch-rules    |
+
+  @TEST_AIQO26-683 @positive
+  Scenario: TC-72 Use the menu of a chat template
+    Given I note my chat templates
+    Then every chat template has one menu button
+    When I open the menu of the existing chat template
+    Then the open menu offers "Edit (fa-pencil), Delete (fa-trash)"
+    And the open menu is drawn above the table
+    And the table did not change its size
+
+  @TEST_AIQO26-683 @negative
+  Scenario: TC-72 Keep the chat template when I cancel deleting it from the menu
+    Given I note my chat templates
+    When I choose "Delete" in the menu of the existing chat template
+    And I close the question with "Cancel"
+    Then my chat templates are unchanged
+
+  @TEST_AIQO26-682 @positive
+  Scenario: TC-71 Add, change and delete an email invitation template
+    Given I open the Notifications tab of an existing chat template
+    Then the notification template "Default email invitation" cannot be deleted
+    When I add the email template "QA BDD invitation" with the subject "QA first subject"
+    Then I am back on the Notifications tab
+    When I change the subject of the email template "QA BDD invitation" to "FIX055 subject"
+    Then I am back on the Notifications tab
+    And the subject of the email template "QA BDD invitation" is "FIX055 subject"
+    When I open the Notifications tab again
+    And I delete the email template "QA BDD invitation"
+    Then the email template "QA BDD invitation" is listed 0 times

@@ -14,6 +14,7 @@ class ChatbyTemplatesPage(ChatbyPortalPage):
         super().__init__(page, base_url)
         self._content = page.locator("#page-wrapper")
         self._rows = page.locator("tbody tr:has(form[action*='/Chats/Edit/'])")
+        self._table = page.locator("#page-wrapper .table-responsive").first
         self._new_template_blocked = page.locator("[data-fb022-new-template-disabled]")
 
     def open(self) -> None:
@@ -28,6 +29,24 @@ class ChatbyTemplatesPage(ChatbyPortalPage):
             if row.locator("td").first.inner_text().strip().startswith(title_start):
                 return row.locator("form[action*='/Chats/Edit/']").first.get_attribute("action")
         return None
+
+    def open_row_menu(self, title_start: str) -> None:
+        for row in self._rows.all():
+            if row.locator("td").first.inner_text().strip().startswith(title_start):
+                row.locator("[data-actions-menu-button]").click()
+                return
+        raise ValueError(f"No chat template starts with {title_start}")
+
+    def choose_row_action(self, title_start: str, action: str) -> None:
+        self.open_row_menu(title_start)
+        self._row_menu_items.filter(has_text=action).click()
+
+    def row_menu_buttons(self) -> list[int]:
+        """Return the number of menu buttons in each row."""
+        return [row.locator("[data-actions-menu-button]").count() for row in self._rows.all()]
+
+    def table_size(self) -> list[int]:
+        return self._table.evaluate("table => [table.scrollWidth, table.scrollHeight]")
 
     def is_limit_reached(self) -> bool:
         return self._new_template_blocked.count() > 0

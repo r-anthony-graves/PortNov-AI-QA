@@ -123,3 +123,61 @@ Feature: Chat links
     When I choose "Disable Link" for the chat link "QA BDD QR off"
     And I confirm the change
     Then "Create QR" is not offered for the chat link "QA BDD QR off"
+
+  @TEST_AIQO26-695 @negative
+  Scenario: TC-78 Show an error when the QR code picture cannot be loaded
+    Given I create a chat link "QA BDD QR error"
+    When I choose "Create QR" for the chat link "QA BDD QR error"
+    Then the QR code window shows no error
+    When the QR code picture cannot be loaded
+    Then the QR code window shows an error
+    When I close the QR code window
+    And I choose "Create QR" for the chat link "QA BDD QR error"
+    Then the QR code window shows the address of the chat link "QA BDD QR error"
+    And the QR code window shows no error
+
+  @TEST_AIQO26-696 @positive
+  Scenario: TC-79 Turn the password switch on
+    When I click the password switch for a new link
+    Then the password switch is on and the password box is shown
+    When I click the password switch for a new link
+    Then the password switch is off
+
+  @TEST_AIQO26-696 @known_defect
+  Scenario: TC-79 Hide the password box while the password switch is off
+    Then the password switch is off
+    And the password box is hidden
+
+  @TEST_AIQO26-696 @positive
+  Scenario: TC-79 Edit a link in a window
+    Given I create a chat link "QA BDD edit"
+    When I type the new name "QA BDD edited" for the chat link "QA BDD edit" but cancel
+    Then there is no chat link "QA BDD edited"
+    When I rename the chat link "QA BDD edit" to "QA BDD edited"
+    Then the chat link "QA BDD edited" has mode "Reusable", opens "0" and status "Active"
+    And the open limit of the chat link "QA BDD edited" cannot be changed in the mode "SingleUse"
+
+  @TEST_AIQO26-697 @positive
+  Scenario: TC-80 Find every link action in one menu
+    Given I create a chat link "QA BDD menu"
+    When I open the menu of the chat link "QA BDD menu"
+    Then the open menu offers "Send Link (fa-paper-plane), Create QR (fa-qrcode), Edit Link (fa-pencil), Regenerate (fa-refresh), Disable Link (fa-pause), Delete Link (fa-trash)"
+    And the open menu is drawn above the table
+
+  @TEST_AIQO26-697 @positive
+  Scenario: TC-80 Give a link a new address only after I confirm
+    Given I create a chat link "QA BDD regenerate"
+    And I note the address of the chat link "QA BDD regenerate"
+    When I choose "Regenerate" for the chat link "QA BDD regenerate"
+    And I close the question with "Cancel"
+    Then the address of the chat link "QA BDD regenerate" is unchanged
+    When I choose "Regenerate" for the chat link "QA BDD regenerate"
+    And I confirm the change
+    Then the address of the chat link "QA BDD regenerate" is new
+
+  @TEST_AIQO26-697 @negative
+  Scenario: TC-80 Do not offer to send a link that is off
+    Given I create a chat link "QA BDD off"
+    When I choose "Disable Link" for the chat link "QA BDD off"
+    And I confirm the change
+    Then "Send Link" is not offered for the chat link "QA BDD off"

@@ -16,6 +16,13 @@ class ChatbyPortalPage:
         self._top_bar_logout = page.locator("form[action$='/Logout'] button", has_text="Log out")
         self._notification = page.locator(".portal-notification-message")
         self._dialog = page.locator("#portal-confirmation-modal")
+        self._row_menu_items = page.locator(".actions-menu-button-item:visible")
+        self._body = page.locator("body")
+        self._menu_toggle = page.locator(".navbar-minimalize")
+        self._page_area = page.locator("#page-wrapper")
+        self._page_content = page.locator("#page-wrapper .wrapper-content").first
+        self._full_width_bars = page.locator("#page-wrapper .navbar-static-top, #page-wrapper .footer")
+        self._tap_areas = page.locator("#side-menu .profile-element > a, #side-menu .logo-element")
 
     def open_path(self, path: str) -> int:
         """Open a portal address and return its HTTP status."""
@@ -34,6 +41,44 @@ class ChatbyPortalPage:
 
     def menu_items(self) -> list[str]:
         return [text.strip() for text in self._menu_links.all_inner_texts()]
+
+    def open_menu_item(self, name: str) -> None:
+        self._menu_links.filter(has_text=name).click()
+        self._page.wait_for_load_state("load")
+
+    def toggle_menu(self) -> None:
+        was_collapsed = self.is_menu_collapsed()
+        self._menu_toggle.click()
+        self._page.wait_for_function(
+            "wasCollapsed => document.body.classList.contains('mini-navbar') !== wasCollapsed", arg=was_collapsed
+        )
+
+    def is_menu_collapsed(self) -> bool:
+        return "mini-navbar" in (self._body.get_attribute("class") or "")
+
+    def menu_toggle_icon(self) -> str:
+        return self._menu_toggle.locator("i").get_attribute("class") or ""
+
+    def tap_highlights(self) -> set[tuple[str, str]]:
+        """Return the tap colour and text selection of the logo and the user settings."""
+        styles = self._tap_areas.evaluate_all(
+            """elements => elements.map(element => {
+                const style = getComputedStyle(element);
+                return [style.webkitTapHighlightColor, style.userSelect];
+            })"""
+        )
+        return {tuple(style) for style in styles}
+
+    def row_menu(self) -> list[tuple[str, str]]:
+        """Return the name and the icon of each action in the open row menu."""
+        self._row_menu_items.first.wait_for()
+        return [
+            (item.inner_text().strip(), (item.locator("i").get_attribute("class") or "").removeprefix("fa "))
+            for item in self._row_menu_items.all()
+        ]
+
+    def is_row_menu_inside_table(self) -> bool:
+        return self._row_menu_items.first.evaluate("item => item.closest('.table-responsive') !== null")
 
     def signed_in_email(self) -> str:
         return self._header_email.inner_text().strip()
@@ -90,6 +135,39 @@ class ChatbyPortalPage:
 
     def use_phone_size(self) -> None:
         self._page.set_viewport_size({"width": 375, "height": 800})
+
+    def use_screen_width(self, width: int) -> None:
+        self._page.set_viewport_size({"width": width, "height": 900})
+
+    def content_width_and_gaps(self) -> tuple[float, float, float]:
+        """Return the width of the page content and the free space left and right of it."""
+        self._wait_until_content_stops_moving()
+        area, content = self._page_area.bounding_box(), self._page_content.bounding_box()
+        left = content["x"] - area["x"]
+        return content["width"], left, area["width"] - content["width"] - left
+
+    def _wait_until_content_stops_moving(self) -> None:
+        """The page slides in when it opens and when the menu changes, so wait for half a second of rest."""
+        self._page_content.evaluate(
+            """element => new Promise(resolve => {
+                let last = '', since = performance.now();
+                const check = now => {
+                    const box = element.getBoundingClientRect(), current = `${box.left} ${box.width}`;
+                    if (current !== last) { last = current; since = now; }
+                    if (now - since > 500) { resolve(); } else { requestAnimationFrame(check); }
+                };
+                requestAnimationFrame(check);
+            })"""
+        )
+
+    def are_bars_full_width(self) -> bool:
+        area = self._page_area.bounding_box()["width"]
+        return all(abs(bar.bounding_box()["width"] - area) <= 1 for bar in self._full_width_bars.all())
+
+    def open_without_https(self, path: str) -> str:
+        """Open an address with http:// and return the address the browser ends on."""
+        self._page.goto(f"{self._base_url.replace('https://', 'http://')}{path}")
+        return self._page.url
 
     def is_wider_than_screen(self) -> bool:
         return self._page.evaluate("document.documentElement.scrollWidth > window.innerWidth")

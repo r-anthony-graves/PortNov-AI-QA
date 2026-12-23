@@ -28,6 +28,10 @@ class ChatbyQuickSetupPage(ChatbyPortalPage):
     def template_options(self) -> list[str]:
         return [text.strip() for text in self._options.all_inner_texts()]
 
+    def are_options_outlined(self) -> bool:
+        classes = [option.get_attribute("class") or "" for option in self._options.all()]
+        return bool(classes) and all({"btn-outline", "btn-success"} <= set(names.split()) for names in classes)
+
     def choose_template(self, label: str) -> None:
         self._wait_for_reply_after(lambda: self._options.filter(has_text=label).click())
 

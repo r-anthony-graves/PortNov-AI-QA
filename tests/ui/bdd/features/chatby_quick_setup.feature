@@ -57,3 +57,20 @@ Feature: Quick Setup assistant
     And my chat templates are unchanged
     When I open Quick Setup
     Then the assistant shows only its first message and the ready-made templates
+
+  @TEST_AIQO26-676 @TEST_AIQO26-678 @negative
+  Scenario: TC-68 Ask for a chat title and refuse a wrong one
+    Given I note my chat templates
+    And I open Quick Setup
+    Then every ready-made template is a button with a green outline
+    When I choose the ready-made template "General - Contact request"
+    Then the assistant answers "What should this chat be called? This title will be shown to clients when they open the link, so choose an informative name."
+    When I send the assistant only spaces
+    Then the assistant answers "Please enter"
+    When I tell the assistant 161 characters
+    Then the assistant answers "160"
+    When I tell the assistant "QA BDD title"
+    Then the assistant answers "QA BDD title"
+    And the assistant does not mention "Calendar name"
+    And I am asked to confirm the setup in the chat
+    And my chat templates are unchanged

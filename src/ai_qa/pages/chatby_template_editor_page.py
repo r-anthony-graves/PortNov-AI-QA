@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from playwright.sync_api import Locator, Page
 
 from ai_qa.pages.chatby_portal_page import ChatbyPortalPage
@@ -26,7 +28,13 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
         self._delete = page.locator("[data-confirm-form=delete-chat-template-form]")
         self._errors = page.locator("#chat-template-editor-form .text-danger")
         self._tabs = page.locator(".nav-tabs a")
-        self._branding = page.locator("#branding-tab")
+        self._panels = {
+            "Branding": page.locator("#branding-tab"),
+            "Events": page.locator("#events-tab"),
+            "Webhooks": page.locator("#webhooks-tab"),
+        }
+        self._scripts = page.locator("script[src]")
+        self._system_template_data = page.locator("#SystemPromptTemplateOptions")
         self._system_templates = page.locator("#SystemPromptTemplateSelector")
         self._save_prompt = page.locator("[data-save-current-prompt]")
         self._load_prompt = page.locator("[data-load-user-prompt-template]")
@@ -93,17 +101,22 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
         self.write_prompt(saved["prompt"])
         self.save()
 
-    # Branding
+    # Tabs that depend on the plan
 
-    def open_branding(self) -> None:
-        self._tabs.filter(has_text="Branding").click()
-        self._branding.wait_for()
+    def open_tab(self, name: str) -> None:
+        self._tabs.filter(has_text=name).click()
+        self._panels[name].wait_for()
 
-    def branding_text(self) -> str:
-        return " ".join(self._branding.inner_text().split())
+    def tab_text(self, name: str) -> str:
+        return " ".join(self._panels[name].inner_text().split())
 
-    def enabled_branding_controls(self) -> int:
-        return self._branding.locator("input:not([type=hidden]):enabled, button:enabled").count()
+    def enabled_controls(self, name: str) -> int:
+        controls = self._panels[name].locator("input:not([type=hidden]), select, textarea, button")
+        return sum(control.is_visible() and control.is_enabled() for control in controls.all())
+
+    def events(self, tab: str) -> list[str]:
+        cells = self._panels[tab].locator("tbody tr td:first-child").all_inner_texts()
+        return [text.strip().splitlines()[0] for text in cells]
 
     # System prompt editor
 
@@ -128,6 +141,33 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
         buttons = self._toolbar_buttons.all()
         return [button.get_attribute("title") or "" for button in buttons if button.is_visible()]
 
+    def use_toolbar(self, name: str) -> None:
+        self._toolbar_buttons.and_(self._page.locator(f"[title^='{name}']")).click()
+
+    def select_whole_prompt(self) -> None:
+        self._prompt.select_text()
+
+    def press_in_prompt(self, keys: str) -> None:
+        self._prompt.press(keys)
+
+    def preview_code(self, language: str) -> str:
+        return self._preview.locator(f"pre code.language-{language}").inner_text().strip()
+
+    def coloured_code_parts(self, language: str) -> int:
+        return self._preview.locator(f"pre code.language-{language} span[class^=hljs-]").count()
+
+    def preview_line_breaks(self) -> int:
+        return self._preview.locator("p br").count()
+
+    def preview_padding(self) -> str:
+        return self._preview.evaluate("element => getComputedStyle(element).padding")
+
+    def preview_scripts(self) -> list[str]:
+        """Return the addresses of the scripts that draw, clean and colour the preview."""
+        addresses = [script.get_attribute("src") or "" for script in self._scripts.all()]
+        libraries = ("markdown-it", "dompurify", "highlight")
+        return [address for address in addresses if any(library in address for library in libraries)]
+
     def preview_heading(self) -> str:
         return self._preview.locator("h1").inner_text().strip()
 
@@ -145,6 +185,9 @@ class ChatbyTemplateEditorPage(ChatbyPortalPage):
 
     def system_templates(self) -> list[str]:
         return [text.strip() for text in self._system_templates.locator("option").all_inner_texts()]
+
+    def system_template_bodies(self) -> dict[str, str]:
+        return {item["Label"]: item["Body"] for item in json.loads(self._system_template_data.text_content())}
 
     def choose_system_template(self, label: str) -> None:
         self._system_templates.select_option(label=label)

@@ -79,18 +79,53 @@ def usage_went_up(usage_page: ChatbyUsagePage, world: dict[str, Any], name: str,
     assert usage_page.consumed(name) - world["usage"][name] == count
 
 
-# Branding
+@then(parsers.parse('the usage page says "{text}"'))
+def usage_says(usage_page: ChatbyUsagePage, text: str) -> None:
+    assert text in usage_page.text()
 
 
-@when("I open the Branding tab")
-def open_branding(editor: ChatbyTemplateEditorPage) -> None:
-    editor.open_branding()
+@then(parsers.parse('I can ask for a warning about "{names}"'))
+def warning_limits(usage_page: ChatbyUsagePage, names: str) -> None:
+    assert usage_page.notification_limits() == names.split(", ")
 
 
-@then(parsers.parse('branding is off with the note "{note}"'))
-def branding_off(editor: ChatbyTemplateEditorPage, note: str) -> None:
-    assert note in editor.branding_text()
-    assert editor.enabled_branding_controls() == 0
+@when("I save the usage warnings without choosing a limit")
+def save_no_limit(usage_page: ChatbyUsagePage) -> None:
+    usage_page.save_without_a_limit()
+
+
+@then(parsers.parse('the usage page shows the error "{message}"'))
+def usage_error(usage_page: ChatbyUsagePage, message: str) -> None:
+    assert message in usage_page.errors()
+
+
+@then(parsers.parse('a warning at "{percent}" percent is refused'))
+def percent_refused(usage_page: ChatbyUsagePage, percent: str) -> None:
+    assert not usage_page.is_threshold_accepted(percent)
+
+
+# Tabs of a chat template that depend on the plan
+
+
+@when(parsers.parse('I open the "{name}" tab of the chat template'))
+def open_template_tab(editor: ChatbyTemplateEditorPage, name: str) -> None:
+    editor.open_tab(name)
+
+
+@then(parsers.parse('the "{name}" tab is off with the note "{note}"'))
+def template_tab_off(editor: ChatbyTemplateEditorPage, name: str, note: str) -> None:
+    assert note in editor.tab_text(name)
+    assert editor.enabled_controls(name) == 0
+
+
+@then(parsers.parse('the "{tab}" tab lists the events "{names}"'))
+def template_tab_events(editor: ChatbyTemplateEditorPage, tab: str, names: str) -> None:
+    assert editor.events(tab) == names.split(", ")
+
+
+@then(parsers.parse('the "{name}" tab says "{text}"'))
+def template_tab_says(editor: ChatbyTemplateEditorPage, name: str, text: str) -> None:
+    assert text in editor.tab_text(name)
 
 
 # Send Link window

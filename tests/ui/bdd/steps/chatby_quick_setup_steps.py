@@ -75,3 +75,18 @@ def confirm_offered(quick_setup: ChatbyQuickSetupPage) -> None:
 @then("I cannot attach a file")
 def no_attachments(quick_setup: ChatbyQuickSetupPage) -> None:
     assert not quick_setup.allows_attachments()
+
+
+@then("every ready-made template is a button with a green outline")
+def outlined_options(quick_setup: ChatbyQuickSetupPage) -> None:
+    assert quick_setup.are_options_outlined()
+
+
+@when(parsers.parse("I tell the assistant {length:d} characters"))
+def tell_long_text(quick_setup: ChatbyQuickSetupPage, length: int) -> None:
+    quick_setup.send("T" * length)
+
+
+@then(parsers.parse('the assistant does not mention "{text}"'))
+def assistant_does_not_mention(quick_setup: ChatbyQuickSetupPage, text: str) -> None:
+    assert text not in quick_setup.last_reply()

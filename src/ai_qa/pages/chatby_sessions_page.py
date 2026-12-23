@@ -20,14 +20,15 @@ class ChatbySessionsPage(ChatbyPortalPage):
         self._headers = page.locator("#page-wrapper thead th")
         self._status_labels = self._rows.locator("[data-fb011-status-label]")
         self._live = page.locator("[data-fb011-realtime-state=connected]")
+        self._times = self._rows.locator("time[data-utc]")
         self._content = page.locator("#page-wrapper")
         self._status = page.locator("#Status")
         self._date_from = page.locator("#DateFrom")
         self._apply = page.locator("#page-wrapper button", has_text="Apply")
 
-    def open(self) -> None:
+    def open(self, query: str = "") -> None:
         # Live updates keep a connection open here, so the network never becomes idle.
-        self._page.goto(f"{self._base_url}{self.PATH}")
+        self._page.goto(f"{self._base_url}{self.PATH}{query}")
         self._heading.wait_for()
 
     def headers(self) -> list[str]:
@@ -35,6 +36,10 @@ class ChatbySessionsPage(ChatbyPortalPage):
 
     def row_count(self) -> int:
         return self._rows.count()
+
+    def activity_times(self) -> list[tuple[str, str]]:
+        """Return the exact UTC time and the shown local time of each row."""
+        return [(time.get_attribute("data-utc"), time.inner_text().strip()) for time in self._times.all()]
 
     def statuses(self) -> set[str]:
         return {text.strip() for text in self._status_labels.all_inner_texts()}

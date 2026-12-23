@@ -21,16 +21,11 @@ Feature: Prompt editor and reusable prompts
     When I click View/Edit
     Then the editor toolbar has no "<button>" button
 
-    Examples: Hidden
+    Examples:
       | button   |
       | URL/Link |
       | Image    |
       | Quote    |
-
-    @known_defect
-    Examples: Should be hidden but is shown
-      | button |
-      | Code   |
 
   @TEST_AIQO26-795 @negative
   Scenario: TC-10 Make unsafe code harmless in the preview
@@ -141,7 +136,7 @@ Feature: Prompt editor and reusable prompts
     When I close the question with "Cancel"
     Then the saved prompt "QA BDD follow-up" is listed 1 times
 
-  @TEST_AIQO26-797 @positive
+  @TEST_AIQO26-797 @TEST_AIQO26-691 @positive
   Scenario: TC-12 Delete a saved prompt only after I confirm
     Given I note the System Prompt
     And I save the current prompt as "QA BDD follow-up"
@@ -155,3 +150,48 @@ Feature: Prompt editor and reusable prompts
     When I open the chat template again
     Then the saved prompt "QA BDD follow-up" is listed 0 times
     And the System Prompt is unchanged
+
+  @TEST_AIQO26-678 @TEST_AIQO26-685 @positive
+  Scenario: TC-74 System templates have clean and ordered instructions
+    Then no system template mentions "prompt_section_version"
+    And no system template mentions "fb053-runtime-v1"
+    And every system template has these parts in order
+      | part                                 |
+      | Reliability rules                    |
+      | Machine-readable server declarations |
+      | Maintain structured business data    |
+      | ### Dialog Settings ###              |
+    And the system template "General - Contact request" says that a calendar is "false"
+    And the system template "General - Schedule consultation" says that a calendar is "true"
+
+  @TEST_AIQO26-689 @positive
+  Scenario: TC-75 Colour code in the preview and keep line breaks
+    When I enter a System Prompt with code blocks
+    And I click View/Edit
+    Then the preview keeps the line break
+    And the preview colours the "json" code
+    And the preview shows the "xyz" code as plain text "<b>x</b>"
+    And the preview has 5 pixels of space inside
+    And the scripts of the preview come from the Portal itself
+
+  @TEST_AIQO26-690 @positive
+  Scenario: TC-76 Mark text as code with the toolbar
+    When I click View/Edit
+    Then the editor toolbar has a "Code" button
+    When I enter the System Prompt "sample"
+    And I select the whole System Prompt
+    And I use the toolbar button "Code"
+    Then the System Prompt is "`sample`"
+
+  @TEST_AIQO26-690 @negative
+  Scenario Outline: TC-76 The keys <keys> do not add a hidden format
+    When I enter the System Prompt "sample"
+    And I select the whole System Prompt
+    And I press "<keys>" in the System Prompt
+    Then the System Prompt is "sample"
+
+    Examples:
+      | keys      |
+      | Control+l |
+      | Control+g |
+      | Control+q |
