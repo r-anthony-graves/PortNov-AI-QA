@@ -131,3 +131,27 @@ Feature: Calendars
     And the key of the public link is hidden after a reload
     When I archive the calendar
     Then the public link no longer works
+
+  # Booking an appointment in the chat is not checked here, because it uses many of the monthly messages.
+  @TEST_AIQO26-735 @negative
+  Scenario: TC-53 Refuse a calendar without an event title
+    Given I have a calendar "QA BDD visits" with 15 minutes between events
+    And I open the Calendars tab of an existing chat template
+    Then the chat template offers only my active calendars and one can be chosen
+    When I assign the calendar "QA BDD visits" with the event title ""
+    Then I see the message "Event title is required when a calendar is selected."
+    When I open the Calendars tab again
+    Then the chat template has no calendar
+
+  @TEST_AIQO26-735 @positive
+  Scenario: TC-53 Assign a calendar to a chat template and remove it
+    Given I have a calendar "QA BDD visits" with 15 minutes between events
+    And I open the Calendars tab of an existing chat template
+    When I assign the calendar "QA BDD visits" with the event title "QA Visit"
+    Then I see the message "Calendar assignment saved."
+    When I open the Calendars tab again
+    Then the chat template uses the calendar "QA BDD visits" with the event title "QA Visit"
+    When I remove the calendar from the chat template
+    Then I see the message "Calendar assignment removed."
+    When I open the Calendars tab again
+    Then the chat template has no calendar

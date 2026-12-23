@@ -315,6 +315,36 @@ def open_registration(register_page: ChatbyRegisterPage) -> None:
     register_page.open()
 
 
+@when(parsers.parse('I open the registration page from the campaign "{campaign}"'))
+def open_registration_from_campaign(
+    register_page: ChatbyRegisterPage, world: dict[str, Any], campaign: str
+) -> None:
+    world["earlier_campaign"] = register_page.remembered_campaign()
+    register_page.open(campaign)
+
+
+@then("no campaign is remembered")
+def no_campaign(register_page: ChatbyRegisterPage) -> None:
+    assert register_page.remembered_campaign() is None
+
+
+@then("the registration page does not show the campaign")
+def campaign_not_shown(register_page: ChatbyRegisterPage) -> None:
+    assert register_page.extra_field_names() == []
+    assert [word for word in ("utm", "gclid", "campaign") if word in register_page.text().lower()] == []
+
+
+@then("the campaign is remembered where page scripts cannot read it")
+def campaign_remembered(register_page: ChatbyRegisterPage) -> None:
+    assert register_page.remembered_campaign()
+    assert register_page.is_campaign_hidden_from_scripts()
+
+
+@then("the remembered campaign is updated")
+def campaign_updated(register_page: ChatbyRegisterPage, world: dict[str, Any]) -> None:
+    assert register_page.remembered_campaign() not in (None, world["earlier_campaign"])
+
+
 @then(parsers.parse('the registration form shows "{fields}"'))
 def registration_shows(register_page: ChatbyRegisterPage, fields: str) -> None:
     assert register_page.visible_fields() == fields.split(", ")

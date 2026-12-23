@@ -93,7 +93,7 @@ For each request below, open it in the collection and click **Send**. Check the 
 
 | Action | Data | Expected result |
 |---|---|---|
-| Send **ChatTemplates > Create chat template** (`POST /api/v1/chat-templates`) | `title`: `QA Postman template {{$timestamp}}`; `dialogInitiator`: `Client`; `systemPrompt`: `You are a test assistant created by an automated Postman QA run.`; `completionMessage`: `Thank you, the test conversation is complete.` | 200; the body has an `id`. It is saved as `createdTemplateId` |
+| Send **ChatTemplates > Create chat template** (`POST /api/v1/chat-templates`) | `title`: `QA Postman template {{$timestamp}}`; `dialogInitiator`: `Client`; `systemPrompt`: `You are a test assistant created by an automated Postman QA run.`; `completionMessage`: `Thank you, the test conversation is complete.` | 201; the body has an `id`. It is saved as `createdTemplateId` |
 | Send **ChatTemplates > List chat templates** (`GET /api/v1/chat-templates`) | `Page` = `1`, `PageSize` = `20` | 200; a paged list of templates |
 | Send **ChatTemplates > Get chat template** (`GET /api/v1/chat-templates/{templateId}`) | `templateId` = `{{createdTemplateId}}` | 200 |
 | Send **ChatTemplates > Update chat template** (`PUT /api/v1/chat-templates/{templateId}`) | Same body as the create step, with `title`: `QA Postman template (updated)` | 200 |
@@ -118,7 +118,7 @@ For each request below, open it in the collection and click **Send**. Check the 
 
 | Action | Data | Expected result |
 |---|---|---|
-| Send **ChatLinks > Create chat link** (`POST /api/v1/chat-templates/{templateId}/links`) | `identifierType`: `Random`; `usageMode`: `Reusable`; `displayName`: `QA Postman link`; `passwordProtected`: `false` | 200; the body has an `id`. It is saved as `createdLinkId` |
+| Send **ChatLinks > Create chat link** (`POST /api/v1/chat-templates/{templateId}/links`) | `identifierType`: `Random`; `usageMode`: `Reusable`; `displayName`: `QA Postman link`; `passwordProtected`: `false` | 201; the body has an `id`. It is saved as `createdLinkId` |
 | Send **ChatLinks > List chat links** | `Page` = `1`, `PageSize` = `20` | 200 |
 | Send **ChatLinks > Get chat link** | `linkId` = `{{createdLinkId}}` | 200 |
 | Send **ChatLinks > Update chat link** (`PUT .../links/{linkId}`) | `usageMode`: `Reusable`; `displayName`: `QA Postman link (updated)`; `passwordProtected`: `false` | 200 |

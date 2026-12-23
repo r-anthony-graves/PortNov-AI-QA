@@ -90,3 +90,15 @@ Feature: Registration, sign-in and logout
     Then I am on the website "accounts.google.com"
     When I open the Portal page "/Chats"
     Then I have to sign in
+
+  # Whether the new account keeps the campaign is not checked, because that needs a real registration.
+  @TEST_AIQO26-746 @positive
+  Scenario: TC-63 Remember the campaign that brought a visitor
+    Given I open the registration page
+    Then no campaign is remembered
+    When I open the registration page from the campaign "utm_source=google&utm_campaign=test&gclid=abc"
+    Then the registration form shows "Email, Password, Confirm password"
+    And the registration page does not show the campaign
+    And the campaign is remembered where page scripts cannot read it
+    When I open the registration page from the campaign "utm_campaign=test2"
+    Then the remembered campaign is updated
